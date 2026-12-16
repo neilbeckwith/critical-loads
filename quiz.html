@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical Loads Quiz</title>
+<meta name="description" content="Ten-question quiz on critical loads and levels, based on the UNECE CLRTAP Mapping Manual, Update 2024.">
+<style>
+:root{--bg:#0c1210;--panel:#141e1a;--panel2:#1a2621;--ink:#e8f0ec;--mut:#a7bcb1;--acc:#5fd08a;--acc2:#58a6ff;--warn:#ff7b72;--line:#2a3a33}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header,main,footer{max-width:820px;margin:auto;padding:16px}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);margin:.2em 0}
+.sub{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--acc);color:#04150a;border-radius:999px;padding:9px 18px;font-weight:700;text-decoration:none;margin:4px 6px 4px 0;border:0;font:inherit;cursor:pointer}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.q h2{font-size:1.08rem;margin:0 0 10px}
+.opt{display:block;width:100%;text-align:left;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;min-height:44px;font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--acc)}
+.opt.right{border-color:var(--acc);background:rgba(95,208,138,.14)}
+.opt.wrong{border-color:var(--warn);background:rgba(255,123,114,.12)}
+.opt:disabled{cursor:default;opacity:.92}
+.why{display:none;color:var(--mut);border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.why.show{display:block}
+#score{font-size:1.15rem;font-weight:700}
+a{color:var(--acc2)}footer{color:var(--mut);font-size:.9rem}
+</style></head>
+<body>
+<header>
+<h1>Critical Loads Quiz</h1>
+<p class="sub">Ten questions drawn from the <a href="index.html">Critical Loads and Levels</a> page and its source, the UNECE CLRTAP Mapping Manual, Update 2024. Tap an answer to see the explanation.</p>
+<a class="btn" href="index.html">Back to the app</a>
+<p id="score" aria-live="polite">Score: 0 of 10 answered</p>
+</header>
+<main id="quiz"></main>
+<footer>Sources are given with each explanation. Full reference: UNECE Convention on Long-range Transboundary Air Pollution. (2024). <i>Manual on methodologies and criteria for modelling and mapping critical loads and levels and air pollution effects, risks, and trends</i> (Update 2024; Texte 123/2024). German Environment Agency.</footer>
+<script>
+"use strict";
+const QS=[
+{q:"What distinguishes a critical load from a critical level?",
+ opts:["A load is a deposition rate per area per time; a level is a concentration, exposure, or flux at the receptor",
+       "A load applies to crops and a level applies to forests",
+       "A load is legally binding and a level is advisory",
+       "A load is measured in µg/m3 and a level in eq/ha/yr"],a:0,
+ why:"A critical load is a flux, such as eq/ha/yr of acidifying deposition. A critical level is what the receptor experiences in air, such as µg/m3 of SO2 or a stomatal ozone flux. Source: UNECE CLRTAP (2024), Chapters 1 to 3."},
+{q:"In the simple mass balance, CLmax(S) equals which expression?",
+ opts:["BCw minus BCu plus Ni plus Nu",
+       "BCdep minus Cldep plus BCw minus BCu minus ANCle,crit",
+       "Ni plus Nu plus Nle,acc divided by (1 minus fde)",
+       "Sdep plus Ndep minus CLnut(N)"],a:1,
+ why:"CLmax(S) = BCdep − Cldep + BCw − BCu − ANCle,crit. With the app defaults: 300 − 100 + 500 − 200 − (−100) = 600 eq/ha/yr. Source: UNECE CLRTAP (2024), Chapter 5, Section 5.3.2."},
+{q:"Why is ANCle,crit usually negative, and what does that do to CLmax(S)?",
+ opts:["It is negative because ANC is consumed; subtracting a negative value raises CLmax(S)",
+       "It is negative because of sea-salt correction; it lowers CLmax(S)",
+       "It is negative only in winter; it has no annual effect",
+       "It is negative because weathering is negative; it doubles CLmax(S)"],a:0,
+ why:"At the chemical criterion, for example a critical Bc/Al ratio, the soil solution leaches acidity, so critical ANC leaching is negative. In CLmax(S) = BCdep − Cldep + BCw − BCu − ANCle,crit, subtracting a negative term adds to the tolerable sulphur load. Source: UNECE CLRTAP (2024), Chapter 5, Section 5.3.2."},
+{q:"A soil has Ni = 100, Nu = 200, Nle,acc = 200 eq/ha/yr and fde = 0.3. What is CLnut(N)?",
+ opts:["300 eq/ha/yr","500 eq/ha/yr","586 eq/ha/yr","1,157 eq/ha/yr"],a:2,
+ why:"CLnut(N) = Ni + Nu + Nle,acc/(1 − fde) = 300 + 200/0.7 = 586 eq/ha/yr, which is 8.2 kg N/ha/yr. The 1,157 figure is CLmax(N) for the app defaults, the acidity limit at zero sulphur deposition. Source: UNECE CLRTAP (2024), Chapter 5, Section 5.3.2."},
+{q:"How many kg of nitrogen are in 1,000 equivalents of nitrogen deposition?",
+ opts:["1.4 kg","14 kg","28 kg","46 kg"],a:1,
+ why:"One mole of nitrogen atoms weighs 14 g and counts as one equivalent here, so 1,000 eq equals 14 kg N. That is why 586 eq/ha/yr converts to 8.2 kg N/ha/yr. Source: UNECE CLRTAP (2024), Chapter 5."},
+{q:"Which ecosystem has the lowest empirical critical load range for nutrient nitrogen in Table 5.1 of the manual?",
+ opts:["Broadleaved deciduous forest, 10 to 15 kg N/ha/yr",
+       "Dark taiga, 3 to 5 kg N/ha/yr",
+       "Alpine and sub-Arctic clear-water lakes, 2 to 4 kg N/ha/yr",
+       "Atlantic pioneer salt marshes, 20 to 30 kg N/ha/yr"],a:2,
+ why:"Alpine and sub-Arctic clear-water lakes respond at 2 to 4 kg N/ha/yr, with increased algal productivity and a shift of phytoplankton nutrient limitation from N to P. Source: UNECE CLRTAP (2024), Table 5.1; Bobbink et al. (2022)."},
+{q:"What is the critical level of ammonia for lichens and bryophytes?",
+ opts:["1 µg/m3 annual mean","3 µg/m3 annual mean","10 µg/m3 annual mean","30 µg/m3 annual mean"],a:0,
+ why:"Lichens and bryophytes, which take up nutrients directly from air, have an NH3 critical level of 1 µg/m3 as an annual mean. Vascular plants are 3 µg/m3. Source: UNECE CLRTAP (2024), Chapter 3."},
+{q:"What does AOT40 accumulate?",
+ opts:["Hourly ozone flux into stomata above a threshold, in mmol/m2",
+       "The sum over daylight hours of hourly mean ozone concentration above 40 ppb, in ppb·h",
+       "Annual mean NOx concentration above 40 µg/m3",
+       "Deposition of nitrogen above 40 eq/ha/yr"],a:1,
+ why:"AOT40 sums, over daylight hours in the growing season, how far each hourly mean ozone concentration exceeds 40 ppb. The flux-based POD is preferred because it accounts for stomatal opening. Source: UNECE CLRTAP (2024), Chapter 3, Sections 3.3.4 and 3.3.7."},
+{q:"Deposition falls below the critical load, yet the lake stays acidic for another decade. Which concept explains this, and which tool models it?",
+ opts:["Exceedance; the AAE","Recovery delay from depleted soil base cation stores; dynamic models such as MAGIC",
+       "Sea-salt correction; the SMB","Denitrification; empirical critical loads"],a:1,
+ why:"Soils carry a memory of past deposition. Dynamic models such as MAGIC simulate the time path of recovery, and a target load is the deposition that reaches a chemical target by a chosen year, usually stricter than the critical load. Source: UNECE CLRTAP (2024), Chapter 6."},
+{q:"What is the average accumulated exceedance (AAE)?",
+ opts:["The mean deposition across a country",
+       "Each ecosystem exceedance weighted by its area, summed, then divided by total ecosystem area, in eq/ha/yr",
+       "The 5th percentile critical load in a grid cell",
+       "Exceedance averaged over 40 daylight hours"],a:1,
+ why:"AAE = (sum over ecosystems of area times exceedance) divided by total ecosystem area. It summarizes a grid cell or country in eq/ha/yr, directly comparable with deposition, and is used in integrated assessment. Source: UNECE CLRTAP (2024), Chapter 7, Section 7.5."}
+];
+let answered=0,correct=0;
+const box=document.getElementById("quiz");
+QS.forEach((item,i)=>{
+  const s=document.createElement("section");s.className="q";
+  const h=document.createElement("h2");h.textContent=(i+1)+". "+item.q;s.appendChild(h);
+  const why=document.createElement("p");why.className="why";why.textContent=item.why;
+  item.opts.forEach((text,j)=>{
+    const b=document.createElement("button");b.className="opt";b.type="button";b.textContent=text;
+    b.addEventListener("click",()=>{
+      if(b.disabled)return;
+      s.querySelectorAll(".opt").forEach((o,k)=>{o.disabled=true;if(k===item.a)o.classList.add("right");});
+      if(j===item.a){correct++;}else{b.classList.add("wrong");}
+      answered++;why.classList.add("show");
+      document.getElementById("score").textContent=
+        "Score: "+correct+" correct of "+answered+" answered"+(answered===QS.length?" (final: "+correct+" of "+QS.length+")":"");
+    });
+    s.appendChild(b);
+  });
+  s.appendChild(why);box.appendChild(s);
+});
+</script>
+</body></html>

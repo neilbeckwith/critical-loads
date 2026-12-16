@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical Loads and Levels: An Interactive Guide</title>
+<meta name="description" content="Interactive critical loads calculator and guide based on the UNECE CLRTAP Mapping Manual, Update 2024: simple mass balance, critical load function, exceedance, critical levels, mapping, and dynamic models.">
+<style>
+:root{--bg:#0c1210;--panel:#141e1a;--panel2:#1a2621;--ink:#e8f0ec;--mut:#a7bcb1;--acc:#5fd08a;--acc2:#58a6ff;--warn:#ff7b72;--amber:#e3b341;--line:#2a3a33}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header,main,footer{max-width:1080px;margin:auto;padding:16px}
+h1{font-size:clamp(1.7rem,4.5vw,2.7rem);margin:.2em 0 .15em;line-height:1.15}
+h2{font-size:1.35rem;margin:0 0 .4em}h3{margin:.9em 0 .3em}
+.sub{color:var(--mut);max-width:74ch}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--acc);color:#04150a;border-radius:999px;padding:9px 18px;font-weight:700;text-decoration:none;margin:4px 6px 4px 0}
+.btn.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 13px;min-height:44px;display:inline-flex;align-items:center;font-size:.92rem}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h3{margin-top:0;color:var(--acc)}
+.src{color:var(--mut);font-size:.88rem;border-top:1px solid var(--line);padding-top:8px;margin-top:12px}
+a{color:var(--acc2)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--panel2)}
+.tblwrap{overflow-x:auto}
+code,.eq{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.eq{display:block;background:#0a0f0d;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.slider{display:grid;grid-template-columns:1fr;gap:2px;margin:10px 0}
+.slider label{display:flex;justify-content:space-between;gap:10px;font-size:.95rem}
+.slider label b{color:var(--acc);white-space:nowrap}
+.slider small{color:var(--mut)}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc);cursor:pointer;margin:0}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.out{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:44px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
+.out:hover,.out:focus{border-color:var(--acc)}
+.out .k{font-size:.85rem;color:var(--mut)}
+.out .v{font-size:1.35rem;font-weight:750}
+.out .u{font-size:.82rem;color:var(--mut)}
+.out.bad .v{color:var(--warn)}.out.good .v{color:var(--acc)}
+#detail{background:#0a0f0d;border:1px solid var(--acc);border-radius:12px;padding:12px 14px;min-height:3em}
+canvas{width:100%;height:auto;background:#0a0f0d;border:1px solid var(--line);border-radius:12px;touch-action:manipulation}
+.legend{font-size:.9rem;color:var(--mut)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 4px 0 10px}
+ul{padding-left:1.25em}li{margin:.3em 0}
+.note{border-left:4px solid var(--amber);padding:6px 12px;background:rgba(227,179,65,.07);border-radius:0 10px 10px 0}
+footer{color:var(--mut);font-size:.9rem}
+sub,sup{font-size:.72em}
+</style></head>
+<body>
+<header>
+<h1>Critical Loads and Levels</h1>
+<p class="sub">How much air pollution can an ecosystem take before significant harmful effects occur, according to present knowledge? This page explains the concept, lets you run the simple mass balance (SMB) model yourself, plots the critical load function, and walks through mapping, critical levels, dynamic models, exceedance, and uncertainty. It follows the UNECE Convention on Long-range Transboundary Air Pollution (CLRTAP) Mapping Manual, Update 2024.</p>
+<a class="btn" href="quiz.html">Take the quiz</a>
+<a class="btn alt" href="https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/123_2024_texte_manual_on_methodologies_and_criteria.pdf">Read the official manual (PDF, 341 pages)</a>
+<nav>
+<a href="#definition">Load vs. level</a><a href="#calculator">SMB calculator</a><a href="#empirical">Empirical vs. modelled</a><a href="#mapping">Mapping</a><a href="#levels">Critical levels</a><a href="#dynamic">Dynamic models</a><a href="#exceedance">Exceedance and AAE</a><a href="#uncertainty">Uncertainty</a><a href="#canada">Canada</a><a href="#sources">Sources</a>
+</nav>
+</header>
+<main>
+
+<section id="definition">
+<h2>1. Critical load vs. critical level</h2>
+<div class="grid grid2">
+<div class="card"><h3>Critical load: a deposition rate</h3>
+<p>A <b>critical load</b> is a quantitative estimate of exposure to one or more pollutants below which significant harmful effects on specified sensitive elements of the environment do not occur, according to present knowledge. It is a <b>flux</b>: an amount deposited per area per time, usually in equivalents per hectare per year (eq/ha/yr) for acidity, or kg N/ha/yr for nutrient nitrogen. Critical loads address acidification and eutrophication from sulphur and nitrogen deposition, and also heavy metals.</p></div>
+<div class="card"><h3>Critical level: a concentration or flux at the receptor</h3>
+<p>A <b>critical level</b> is the concentration, cumulative exposure, or flux of a pollutant in the atmosphere above which direct adverse effects on receptors such as plants, ecosystems, or materials may occur, according to present knowledge. It is measured where the receptor lives: for example, µg/m<sup>3</sup> of SO<sub>2</sub>, NO<sub>x</sub>, or NH<sub>3</sub> in air, or a stomatal ozone flux into a leaf. Section 5 gives the values.</p></div>
+</div>
+<p>Both are <b>effects-based thresholds</b>, not emission limits. The policy chain runs: emissions, then atmospheric transport and deposition (modelled, for Europe, by EMEP), then comparison with critical loads and levels, then exceedance maps that show where and by how much protection fails. That comparison is what makes abatement cost-effective: reductions can be targeted where ecosystems are actually exceeded.</p>
+<p class="src">Source: UNECE CLRTAP (2024), Chapters 1 and 2 (definitions and the mapping and modelling framework).</p>
+</section>
+
+<section id="calculator">
+<h2>2. The simple mass balance (SMB) calculator</h2>
+<p>The SMB model is a steady-state budget for a soil rooting zone. At steady state, inputs equal outputs, so the critical load is the deposition that exactly balances weathering, uptake, immobilization, denitrification, and a chemically defined critical leaching of acid neutralizing capacity (ANC). Move the sliders and watch the outputs and the chart. Tap any output card for an explanation. All fluxes are in eq/ha/yr unless stated.</p>
+<p class="note"><b>Worked example defaults are illustrative.</b> They describe a moderately weathered, moderately sensitive forest soil invented for teaching. They are not measurements from any real site, and a real assessment would derive each term from soil, vegetation, and deposition data for the receptor in question.</p>
+
+<div class="grid grid2">
+<div>
+<h3>Soil and vegetation terms</h3>
+<div id="slidersA"></div>
+</div>
+<div>
+<h3>Nitrogen terms and deposition</h3>
+<div id="slidersB"></div>
+</div>
+</div>
+
+<span class="eq">CLmax(S) = BCdep − Cldep + BCw − BCu − ANCle,crit</span>
+<span class="eq">CLmin(N) = Ni + Nu&nbsp;&nbsp;&nbsp; CLmax(N) = CLmin(N) + CLmax(S) / (1 − fde)</span>
+<span class="eq">CLnut(N) = Ni + Nu + Nle,acc / (1 − fde)</span>
+
+<div class="outs" id="outs"></div>
+<div id="detail" aria-live="polite">Tap an output card above to see what it means and how it is computed from the current slider values.</div>
+
+<h3>The critical load function</h3>
+<p>Because sulphur and nitrogen both acidify, there is no single acidity critical load. There is a <b>critical load function</b>: every (N, S) deposition pair on or below the line protects the soil. Nitrogen below CLmin(N) is fully retained by immobilization and uptake, so the soil tolerates the full CLmax(S). Beyond CLmin(N), each extra equivalent of nitrogen that leaches or denitrifies in the fraction (1 − fde) must be offset by less sulphur. The dashed vertical line is CLnut(N), the separate eutrophication limit. The dot is your deposition scenario.</p>
+<canvas id="chart" width="920" height="560" aria-label="Chart of the critical load function with nitrogen deposition on the horizontal axis and sulphur deposition on the vertical axis"></canvas>
+<p class="legend"><span class="sw" style="background:rgba(95,208,138,.35)"></span>Protected (non-exceedance) region<span class="sw" style="background:#5fd08a"></span>Critical load function<span class="sw" style="background:#e3b341"></span>CLnut(N)<span class="sw" style="background:#58a6ff"></span>Deposition point. Tap the chart to move the deposition point.</p>
+<p id="verdict" aria-live="polite"></p>
+<p><b>Units.</b> Equivalents count charge, which is what acidification cares about. For nitrogen, 1,000 eq of N equals 14 kg N, because one mole of N atoms weighs 14 g and carries one equivalent in this accounting. So a CLnut(N) of 586 eq/ha/yr is 8.2 kg N/ha/yr. Sulphur converts at 16 kg S per 1,000 eq.</p>
+<p class="src">Source: UNECE CLRTAP (2024), Chapter 5, Section 5.3.2 (SMB model for terrestrial ecosystems, equations V.20 to V.30 and Figure 5.4); exceedance regions from Chapter 7, Section 7.4.</p>
+</section>
+
+<section id="empirical">
+<h2>3. Empirical vs. modelled critical loads</h2>
+<div class="grid grid2">
+<div class="card"><h3>Empirical: read off from experiments</h3>
+<p>Empirical critical loads for nutrient nitrogen come from field experiments, gradient studies, and expert judgement about the deposition range where harmful change begins, such as loss of characteristic species or increased nitrogen leaching. They are assigned by ecosystem type, are expressed in kg N/ha/yr, and carry a reliability rating. They capture biodiversity effects that a soil chemistry budget cannot.</p></div>
+<div class="card"><h3>Modelled: computed from a budget</h3>
+<p>Modelled critical loads, such as the SMB above, are computed site by site from soil, vegetation, and climate data against a chemical criterion, for example a critical aluminium concentration, a base cation to aluminium ratio, or an acceptable nitrogen leaching rate. They are site-specific and respond to management, such as harvest intensity through BCu, but they only protect what the criterion represents.</p></div>
+</div>
+<p>In practice the two are used together: the acidity function from the SMB, intersected with the lower of the modelled nutrient nitrogen load and the empirical nitrogen load for the habitat. Examples from the 2022 revision reproduced as Table 5.1 of the manual:</p>
+<div class="tblwrap"><table>
+<tr><th>Ecosystem</th><th>Empirical critical load (kg N/ha/yr)</th><th>Effect when exceeded</th></tr>
+<tr><td>Alpine and sub-Arctic clear-water lakes</td><td>2 to 4</td><td>Increased algal productivity; shift of phytoplankton nutrient limitation from N to P</td></tr>
+<tr><td>Dark taiga (boreal coniferous forest)</td><td>3 to 5</td><td>Changes in ground vegetation and mycorrhiza; increased nitrogen leaching risk</td></tr>
+<tr><td>Broadleaved deciduous forest</td><td>10 to 15</td><td>Changes in ground flora composition; increased nitrogen leaching</td></tr>
+</table></div>
+<p>Note the spread: the most sensitive clear-water lakes and boreal systems respond at a few kg N/ha/yr, an order of magnitude below what productive broadleaved forest tolerates. Background deposition in remote regions can already approach the low end of these ranges.</p>
+<p class="src">Sources: UNECE CLRTAP (2024), Chapter 5, Section 5.3.1 and Table 5.1; Bobbink et al. (2022), as reproduced in the manual.</p>
+</section>
+
+<section id="mapping">
+<h2>4. How critical load maps are made</h2>
+<ol>
+<li><b>Choose receptors.</b> Identify the sensitive ecosystems to protect: forest soils, semi-natural habitats, lakes and streams. Each receptor gets a critical load by the empirical or modelled route.</li>
+<li><b>Build the receptor map.</b> Land cover, soil, and habitat data place each receptor in space, harmonized to a common classification so countries can be compared.</li>
+<li><b>Grid it.</b> Results are aggregated onto the atmospheric model grid. In Europe this is the EMEP grid, which supplies sulphur and nitrogen deposition and pollutant concentrations for each cell, now at roughly 0.1 by 0.1 degrees.</li>
+<li><b>Compare.</b> Deposition in each cell is compared with the distribution of critical loads of the receptors inside it, giving exceedance maps and protection isolines: the share of ecosystem area protected at a given deposition.</li>
+<li><b>Report percentiles.</b> Because one cell holds many receptors, maps often show a chosen percentile, such as the 5th percentile critical load, meaning 95% of the ecosystem area in the cell is protected if deposition stays below it.</li>
+</ol>
+<p>National Focal Centres compute critical loads for their countries and submit them to the Coordination Centre for Effects (CCE), which maintains the European database used in integrated assessment modelling for the Gothenburg Protocol.</p>
+<p class="src">Source: UNECE CLRTAP (2024), Chapters 2 and 8 (deposition and concentration maps, map geometry, generalization, and representativity).</p>
+</section>
+
+<section id="levels">
+<h2>5. Critical levels for direct effects</h2>
+<div class="tblwrap"><table>
+<tr><th>Pollutant</th><th>Receptor</th><th>Critical level</th><th>Averaging time</th></tr>
+<tr><td>SO<sub>2</sub></td><td>Lichens and bryophytes</td><td>10 µg/m<sup>3</sup></td><td>Annual mean</td></tr>
+<tr><td>SO<sub>2</sub></td><td>Forests and semi-natural vegetation</td><td>20 µg/m<sup>3</sup></td><td>Annual and winter mean</td></tr>
+<tr><td>SO<sub>2</sub></td><td>Agricultural crops</td><td>30 µg/m<sup>3</sup></td><td>Annual and winter mean</td></tr>
+<tr><td>NO<sub>x</sub> (as NO<sub>2</sub>)</td><td>All vegetation</td><td>30 µg/m<sup>3</sup></td><td>Annual mean</td></tr>
+<tr><td>NO<sub>x</sub> (as NO<sub>2</sub>)</td><td>All vegetation</td><td>75 µg/m<sup>3</sup></td><td>24-hour mean</td></tr>
+<tr><td>NH<sub>3</sub></td><td>Lichens and bryophytes</td><td>1 µg/m<sup>3</sup></td><td>Annual mean</td></tr>
+<tr><td>NH<sub>3</sub></td><td>Vascular plants</td><td>3 µg/m<sup>3</sup></td><td>Annual mean</td></tr>
+</table></div>
+<h3>Ozone: AOT40 vs. stomatal flux (POD)</h3>
+<p><b>AOT40</b> is a concentration index: the sum, over daylight hours in the growing season, of the amount by which the hourly mean ozone concentration exceeds 40 ppb. Its units are ppb·h. It is simple and needs only concentration data, but it ignores whether stomata are actually open.</p>
+<p>The <b>phytotoxic ozone dose (POD)</b> is the preferred, flux-based approach: it models the stomatal ozone flux into the leaf, which depends on light, temperature, vapour pressure deficit, soil moisture, and growth stage, and accumulates the flux above a detoxification threshold Y (for example POD1 or POD6, in mmol/m<sup>2</sup>). POD predicts yield and growth effects better than AOT40 because a dry, closed canopy takes up little ozone even at high concentration. The manual retains AOT40 critical levels for cases where only concentration data exist.</p>
+<p class="src">Source: UNECE CLRTAP (2024), Chapter 3 (critical levels for SO<sub>2</sub>, NO<sub>x</sub>, NH<sub>3</sub>, and ozone, Sections 3.2 and 3.3, including AOT40 in Section 3.3.7 and POD in Section 3.3.4).</p>
+</section>
+
+<section id="dynamic">
+<h2>6. Dynamic models and target loads</h2>
+<p>The SMB is a steady-state model: it says where the system ends up, not when. Soils carry a memory. Decades of acid deposition depleted base cation stores, so even after deposition falls below the critical load, recovery of soil solution chemistry and surface water ANC can lag by years to decades. Conversely, a soil still rich in base cations can absorb exceedance for a time before damage appears. This lag is the <b>delay</b> on both the damage and recovery sides.</p>
+<p><b>Dynamic models</b> such as MAGIC (Model of Acidification of Groundwater in Catchments), and its nitrogen-extended successors, simulate that time path: cation exchange, weathering, sulphate adsorption, nitrogen retention and saturation, and aluminium chemistry year by year. A <b>target load</b> is then the deposition that achieves a chosen chemical target by a chosen target year. Target loads are usually stricter than critical loads when the target year is near, because the soil must not only stop worsening but actively recover. The gap between the critical load function and the target load function is the price of speed.</p>
+<p class="src">Source: UNECE CLRTAP (2024), Chapter 6 (dynamic modelling of acidification and eutrophication, target loads, and recovery).</p>
+</section>
+
+<section id="exceedance">
+<h2>7. Exceedance, maps, and the AAE</h2>
+<p><b>Exceedance</b> is deposition minus critical load, when positive. For acidity it is not unique, because protection can be regained by cutting sulphur, nitrogen, or both. The manual defines exceedance as the sum of the nitrogen and sulphur reductions along the shortest path back to the critical load function, which gives the piecewise regions used in the calculator above (Regions 0 to 5 in Chapter 7). For nutrient nitrogen it is simply max(0, Ndep − CLnut(N)).</p>
+<p>An <b>exceedance map</b> shows, for each grid cell, where deposition exceeds the critical loads of the receptors inside it and by how much. To summarize a whole cell or country in one number comparable to deposition, integrated assessment uses the <b>average accumulated exceedance (AAE)</b>: multiply each ecosystem's exceedance by its area, sum over the region (the accumulated exceedance, in eq/yr), then divide by the total ecosystem area to get eq/ha/yr. AAE falls smoothly as emissions fall, which makes it a good objective for cost-optimization in models such as GAINS.</p>
+<p class="src">Source: UNECE CLRTAP (2024), Chapter 7 (exceedance calculations, Sections 7.2 to 7.5, including the AAE definition).</p>
+</section>
+
+<section id="uncertainty">
+<h2>8. Uncertainty</h2>
+<ul>
+<li><b>Weathering rate (BCw)</b> is usually the largest single uncertainty in the SMB. It is estimated from soil texture, mineralogy, and temperature classes, and errors pass straight through to CLmax(S) one-for-one. Try it: move BCw by 200 and watch CLmax(S) move by 200.</li>
+<li><b>The chemical criterion</b> matters as much as the budget. A critical Bc/Al ratio of 1, an aluminium concentration limit, or a pH limit give different ANCle,crit values and different loads for the same soil.</li>
+<li><b>Denitrification fraction (fde)</b> and acceptable nitrogen leaching are weakly constrained at most sites, yet they set the slope of the critical load function and CLnut(N).</li>
+<li><b>Deposition itself</b> is modelled. EMEP grid values smooth over local sources, so exceedance near a farm or plant is underestimated at coarse resolution, and dry deposition of ammonia is especially uncertain.</li>
+<li><b>Empirical ranges</b> are ranges for a reason: the reliability ratings in Table 5.1 (reliable, quite reliable, expert judgement) should travel with the number.</li>
+<li><b>Steady state vs. reality:</b> climate change alters weathering, uptake, hydrology, and nitrogen cycling, so a critical load computed for today's climate is a moving target.</li>
+</ul>
+<p>Good practice is to report the distribution, not just a point value: percentile critical loads on maps, sensitivity runs on the dominant terms, and explicit statement of criterion, data sources, and resolution.</p>
+<p class="src">Source: UNECE CLRTAP (2024), Chapter 8 (uncertainty, bias, and representativity) and Chapter 5 (parameter estimation for the SMB).</p>
+</section>
+
+<section id="canada">
+<h2>9. The Canadian context: Athabasca and Kitimat</h2>
+<p>Canada applies the same effects-based logic outside the CLRTAP mapping exercise. In the <b>Athabasca oil sands region</b> of northeastern Alberta, sulphur and nitrogen emissions from upgrading and mining are assessed against critical loads for the surrounding boreal forest soils and acid-sensitive lakes of the Canadian Shield fringe, where thin soils and low weathering rates mean low CLmax(S) values of the kind the calculator produces when BCw is small. Regional frameworks there use critical load exceedance, alongside deposition monitoring, to judge whether cumulative emissions remain within what the receiving ecosystems can absorb.</p>
+<p>On the British Columbia coast, <b>Kitimat</b> and the Douglas Channel airshed host liquefied natural gas and other industrial proposals whose sulphur dioxide and nitrogen oxide emissions are assessed for acidification and eutrophication effects on coastal temperate rainforest and freshwater systems, again with critical loads and levels as the effects benchmark in environmental assessment and permitting.</p>
+<p>Two lessons transfer directly from the manual to both settings. First, the answer depends on the receptor: a regional average critical load protects nothing in particular, so permitting needs the sensitive receptors, the low percentiles, and the local deposition field, not just the grid mean. Second, steady-state loads must be paired with dynamic thinking, because boreal and coastal soils that have already accumulated acidity or nitrogen will not recover on permit timescales simply because a new source stays under a critical load. This section is deliberately generic: site-specific numbers belong in the assessment documents for each project, derived from local soil, vegetation, and deposition data.</p>
+<p class="src">Source: framework from UNECE CLRTAP (2024), Chapters 5 to 8, applied generically to Canadian permitting contexts. No site-specific values are stated here.</p>
+</section>
+
+<section id="sources">
+<h2>10. Sources</h2>
+<p><a href="https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/123_2024_texte_manual_on_methodologies_and_criteria.pdf"><b>Official PDF of the manual (German Environment Agency)</b></a></p>
+<ul>
+<li>Bobbink, R., Loran, C., &amp; Tomassen, H. (Eds.). (2022). <i>Review and revision of empirical critical loads of nitrogen for Europe</i>. German Environment Agency.</li>
+<li>UNECE Convention on Long-range Transboundary Air Pollution. (2024). <i>Manual on methodologies and criteria for modelling and mapping critical loads and levels and air pollution effects, risks, and trends</i> (Update 2024; Texte 123/2024). German Environment Agency.</li>
+</ul>
+<p>Chapter map used on this page: definitions and framework (Chapters 1 to 2), critical levels and ozone (Chapter 3), materials (Chapter 4), critical loads including empirical loads and the SMB (Chapter 5), dynamic models and target loads (Chapter 6), exceedance and AAE (Chapter 7), mapping, uncertainty, and integrated assessment (Chapter 8).</p>
+<p><a class="btn" href="quiz.html">Take the quiz</a></p>
+</section>
+</main>
+<footer>Built as an educational companion to the UNECE CLRTAP Mapping Manual, Update 2024. Calculator defaults are illustrative, not site data.</footer>
+
+<script>
+"use strict";
+const PARAMS=[
+ {id:"BCdep",grp:"A",label:"BCdep, base cation deposition",unit:"eq/ha/yr",min:0,max:1500,step:10,val:300,help:"Base cations (Ca, Mg, K, Na) deposited from the atmosphere, sea-salt corrected. Adds neutralizing capacity."},
+ {id:"Cldep",grp:"A",label:"Cldep, chloride deposition",unit:"eq/ha/yr",min:0,max:1500,step:10,val:100,help:"Chloride deposition, sea-salt corrected. Chloride is a mobile anion that carries cations out of the soil."},
+ {id:"BCw",grp:"A",label:"BCw, base cation weathering",unit:"eq/ha/yr",min:0,max:3000,step:10,val:500,help:"Base cations released by mineral weathering in the rooting zone. Usually the largest and most uncertain term."},
+ {id:"BCu",grp:"A",label:"BCu, net base cation uptake",unit:"eq/ha/yr",min:0,max:1500,step:10,val:200,help:"Net removal of base cations in harvested biomass. Whole-tree harvesting raises BCu and lowers the critical load."},
+ {id:"ANClecrit",grp:"A",label:"ANCle,crit, critical ANC leaching",unit:"eq/ha/yr",min:-800,max:400,step:10,val:-100,help:"Acid neutralizing capacity leaching at the chemical criterion, for example a critical Bc/Al ratio. Usually negative, which raises CLmax(S) in the formula."},
+ {id:"Ni",grp:"B",label:"Ni, nitrogen immobilization",unit:"eq/ha/yr",min:0,max:1000,step:10,val:100,help:"Long-term net immobilization of nitrogen in soil organic matter. Part of CLmin(N)."},
+ {id:"Nu",grp:"B",label:"Nu, net nitrogen uptake",unit:"eq/ha/yr",min:0,max:1000,step:10,val:200,help:"Net nitrogen removal in harvested biomass. Part of CLmin(N)."},
+ {id:"fde",grp:"B",label:"fde, denitrification fraction",unit:"fraction",min:0,max:0.9,step:0.05,val:0.3,help:"Fraction of nitrogen input above Ni plus Nu that is denitrified. Sets the slope of the critical load function."},
+ {id:"Nleacc",grp:"B",label:"Nle,acc, acceptable N leaching",unit:"eq/ha/yr",min:0,max:1000,step:10,val:200,help:"Acceptable nitrogen leaching below the rooting zone, set to protect groundwater and surface water and to limit eutrophication."},
+ {id:"Sdep",grp:"B",label:"Sdep, sulphur deposition",unit:"eq/ha/yr",min:0,max:3000,step:10,val:400,help:"Your scenario sulphur deposition. The dot on the chart."},
+ {id:"Ndep",grp:"B",label:"Ndep, nitrogen deposition",unit:"eq/ha/yr",min:0,max:3000,step:10,val:700,help:"Your scenario nitrogen deposition. The dot on the chart. 1,000 eq equals 14 kg N."}
+];
+const state={}; PARAMS.forEach(p=>state[p.id]=p.val);
+
+function compute(s){
+  const CLmaxS=s.BCdep-s.Cldep+s.BCw-s.BCu-s.ANClecrit;
+  const CLminN=s.Ni+s.Nu;
+  const CLmaxN=CLminN+CLmaxS/(1-s.fde);
+  const CLnutN=CLminN+s.Nleacc/(1-s.fde);
+  // Acidity exceedance, piecewise Regions 0 to 5 (Manual Ch.7, exceedNS)
+  // CLF from (CLminN, CLmaxS) to (CLmaxN, 0)
+  const x1=CLminN,y1=Math.max(CLmaxS,0),x2=CLmaxN,y2=0;
+  const dN=x1-x2,dS=y1-y2; let exN=0,exS=0,region=0;
+  if(s.Sdep<=y1 && s.Ndep<=x2 && (s.Ndep-x2)*dS<=(s.Sdep-y2)*dN){region=0;exN=0;exS=0;}
+  else if(s.Sdep<=y2){region=1;exN=s.Ndep-x2;exS=0;}
+  else if(s.Ndep<=x1){region=5;exN=0;exS=s.Sdep-y1;}
+  else if(-(s.Ndep-x2)*dN>=(s.Sdep-y2)*dS){region=2;exN=s.Ndep-x2;exS=s.Sdep-y2;}
+  else if(-(s.Ndep-x1)*dN<=(s.Sdep-y1)*dS){region=4;exN=s.Ndep-x1;exS=s.Sdep-y1;}
+  else{region=3;const dd=dN*dN+dS*dS,ss=s.Ndep*dN+s.Sdep*dS,v=x2*dS-y2*dN;
+    const xf=(dN*ss+dS*v)/dd, yf=(dS*ss-dN*v)/dd; exN=s.Ndep-xf; exS=s.Sdep-yf;}
+  const exAcid=Math.max(0,exN)+Math.max(0,exS);
+  const exNut=Math.max(0,s.Ndep-CLnutN);
+  return {CLmaxS,CLminN,CLmaxN,CLnutN,exAcid,exN:Math.max(0,exN),exS:Math.max(0,exS),region,exNut,
+          CLnutKg:CLnutN*14/1000, NdepKg:s.Ndep*14/1000, exNutKg:exNut*14/1000};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={compute,PARAMS};}
+
+const fmt=n=>Math.round(n).toLocaleString("en-CA");
+const fmt1=n=>n.toFixed(1);
+
+function buildSliders(){
+  for(const p of PARAMS){
+    const wrap=document.createElement("div");wrap.className="slider";
+    wrap.innerHTML=`<label for="s_${p.id}"><span>${p.label}</span><b id="v_${p.id}"></b></label>
+      <input type="range" id="s_${p.id}" min="${p.min}" max="${p.max}" step="${p.step}" value="${p.val}" aria-label="${p.label}">
+      <small>${p.help}</small>`;
+    document.getElementById("sliders"+p.grp).appendChild(wrap);
+    wrap.querySelector("input").addEventListener("input",e=>{state[p.id]=parseFloat(e.target.value);render();});
+  }
+}
+const OUTS=[
+ {id:"CLmaxS",k:"CLmax(S)",u:"eq/ha/yr",get:r=>fmt(r.CLmaxS),cls:r=>r.CLmaxS<0?"bad":"",
+  d:(s,r)=>`Maximum sulphur deposition the soil can neutralize when nitrogen deposition is at or below CLmin(N). Computed as BCdep (${fmt(s.BCdep)}) minus Cldep (${fmt(s.Cldep)}) plus BCw (${fmt(s.BCw)}) minus BCu (${fmt(s.BCu)}) minus ANCle,crit (${fmt(s.ANClecrit)}), giving ${fmt(r.CLmaxS)} eq/ha/yr. Weathering is the swing term: every extra equivalent of BCw is an extra equivalent of CLmax(S).`},
+ {id:"CLminN",k:"CLmin(N)",u:"eq/ha/yr",get:r=>fmt(r.CLminN),cls:()=>"", 
+  d:(s,r)=>`Nitrogen deposition that is fully retained by immobilization Ni (${fmt(s.Ni)}) plus net uptake Nu (${fmt(s.Nu)}), giving ${fmt(r.CLminN)} eq/ha/yr (${fmt1(r.CLminN*14/1000)} kg N/ha/yr). Below this, nitrogen does not acidify and the full CLmax(S) is available.`},
+ {id:"CLmaxN",k:"CLmax(N)",u:"eq/ha/yr",get:r=>fmt(r.CLmaxN),cls:()=>"", 
+  d:(s,r)=>`Nitrogen deposition that exactly acidifies to the criterion when sulphur deposition is zero: CLmin(N) (${fmt(r.CLminN)}) plus CLmax(S) (${fmt(r.CLmaxS)}) divided by (1 minus fde) with fde = ${s.fde}, giving ${fmt(r.CLmaxN)} eq/ha/yr (${fmt1(r.CLmaxN*14/1000)} kg N/ha/yr). Higher denitrification stretches this point to the right.`},
+ {id:"CLnutN",k:"CLnut(N)",u:"eq/ha/yr",get:r=>fmt(r.CLnutN),cls:()=>"", 
+  d:(s,r)=>`Eutrophication limit for nutrient nitrogen: Ni plus Nu (${fmt(r.CLminN)}) plus acceptable leaching Nle,acc (${fmt(s.Nleacc)}) divided by (1 minus fde), giving ${fmt(r.CLnutN)} eq/ha/yr, which is ${fmt1(r.CLnutKg)} kg N/ha/yr. Compare this with the empirical ranges in Section 3.`},
+ {id:"exAcid",k:"Acidity exceedance",u:"eq/ha/yr",get:r=>fmt(r.exAcid),cls:r=>r.exAcid>0?"bad":"good",
+  d:(s,r)=>r.exAcid>0?`The deposition point (N ${fmt(s.Ndep)}, S ${fmt(s.Sdep)}) sits above the critical load function in Region ${r.region} of the manual. The shortest path back needs a nitrogen cut of ${fmt(r.exN)} and a sulphur cut of ${fmt(r.exS)} eq/ha/yr, totalling ${fmt(r.exAcid)} eq/ha/yr. Other combinations along the function also restore protection; exceedance is defined by the shortest path.`:`The deposition point (N ${fmt(s.Ndep)}, S ${fmt(s.Sdep)}) is on or below the critical load function (Region 0), so acidity exceedance is zero at steady state. Dynamic recovery may still lag, as Section 6 explains.`},
+ {id:"exNut",k:"Nutrient N exceedance",u:"eq/ha/yr",get:r=>fmt(r.exNut),cls:r=>r.exNut>0?"bad":"good",
+  d:(s,r)=>r.exNut>0?`Nitrogen deposition ${fmt(s.Ndep)} eq/ha/yr (${fmt1(r.NdepKg)} kg N/ha/yr) exceeds CLnut(N) ${fmt(r.CLnutN)} eq/ha/yr (${fmt1(r.CLnutKg)} kg N/ha/yr) by ${fmt(r.exNut)} eq/ha/yr, or ${fmt1(r.exNutKg)} kg N/ha/yr. Eutrophication risk remains even if acidity is fixed by cutting sulphur alone.`:`Nitrogen deposition ${fmt(s.Ndep)} eq/ha/yr (${fmt1(r.NdepKg)} kg N/ha/yr) is at or below CLnut(N) ${fmt(r.CLnutN)} eq/ha/yr (${fmt1(r.CLnutKg)} kg N/ha/yr), so nutrient nitrogen exceedance is zero.`}
+];
+let selected=null;
+function buildOuts(){
+  const box=document.getElementById("outs");
+  for(const o of OUTS){
+    const b=document.createElement("button");b.className="out";b.id="out_"+o.id;b.type="button";
+    b.innerHTML=`<div class="k">${o.k}</div><div class="v"></div><div class="u">${o.u}. Tap for detail.</div>`;
+    b.addEventListener("click",()=>{selected=o.id;render();});
+    box.appendChild(b);
+  }
+}
+function drawChart(r){
+  const c=document.getElementById("chart"),ctx=c.getContext("2d");
+  const W=c.width,H=c.height,L=78,R=24,T=26,B=64;
+  const xmax=Math.max(1200,r.CLmaxN*1.15,state.Ndep*1.15,r.CLnutN*1.3);
+  const ymax=Math.max(800,Math.max(r.CLmaxS,0)*1.25,state.Sdep*1.25);
+  const X=v=>L+(W-L-R)*v/xmax, Y=v=>H-B-(H-T-B)*v/ymax;
+  ctx.clearRect(0,0,W,H);
+  ctx.font="15px system-ui";ctx.fillStyle="#a7bcb1";ctx.strokeStyle="#2a3a33";ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){const xv=xmax*i/4,yv=ymax*i/4;
+    ctx.beginPath();ctx.moveTo(X(xv),T);ctx.lineTo(X(xv),H-B);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(L,Y(yv));ctx.lineTo(W-R,Y(yv));ctx.stroke();
+    ctx.textAlign="center";ctx.fillText(fmt(xv),X(xv),H-B+22);
+    ctx.textAlign="right";ctx.fillText(fmt(yv),L-8,Y(yv)+5);}
+  ctx.textAlign="center";ctx.fillStyle="#e8f0ec";
+  ctx.fillText("Nitrogen deposition, Ndep (eq/ha/yr)",(L+W-R)/2,H-14);
+  ctx.save();ctx.translate(20,(T+H-B)/2);ctx.rotate(-Math.PI/2);
+  ctx.fillText("Sulphur deposition, Sdep (eq/ha/yr)",0,0);ctx.restore();
+  const y1=Math.max(r.CLmaxS,0);
+  // protected polygon
+  ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(0),Y(y1));ctx.lineTo(X(r.CLminN),Y(y1));
+  ctx.lineTo(X(r.CLmaxN),Y(0));ctx.closePath();
+  ctx.fillStyle="rgba(95,208,138,.22)";ctx.fill();
+  // CLnut vertical
+  ctx.beginPath();ctx.setLineDash([7,6]);ctx.strokeStyle="#e3b341";ctx.lineWidth=2;
+  ctx.moveTo(X(r.CLnutN),T);ctx.lineTo(X(r.CLnutN),H-B);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle="#e3b341";ctx.textAlign="left";ctx.fillText("CLnut(N)",X(r.CLnutN)+6,T+16);
+  // CLF
+  ctx.beginPath();ctx.strokeStyle="#5fd08a";ctx.lineWidth=3;
+  ctx.moveTo(X(0),Y(y1));ctx.lineTo(X(r.CLminN),Y(y1));ctx.lineTo(X(r.CLmaxN),Y(0));ctx.stroke();
+  ctx.fillStyle="#5fd08a";ctx.textAlign="left";
+  ctx.fillText("CLmax(S)",X(0)+6,Y(y1)-8);
+  ctx.fillText("CLmin(N)",X(r.CLminN)-8,Y(y1)-8);
+  ctx.textAlign="right";ctx.fillText("CLmax(N)",X(r.CLmaxN)-4,Y(0)-8);
+  // deposition point
+  const bad=r.exAcid>0||r.exNut>0;
+  ctx.beginPath();ctx.arc(X(state.Ndep),Y(state.Sdep),10,0,2*Math.PI);
+  ctx.fillStyle=bad?"#ff7b72":"#58a6ff";ctx.fill();
+  ctx.lineWidth=2;ctx.strokeStyle="#e8f0ec";ctx.stroke();
+  ctx.fillStyle="#e8f0ec";ctx.textAlign="left";
+  ctx.fillText(`(${fmt(state.Ndep)}, ${fmt(state.Sdep)})`,X(state.Ndep)+14,Y(state.Sdep)-10);
+  c._scale={L,R,T,B,W,H,xmax,ymax};
+}
+function render(){
+  const r=compute(state);
+  for(const p of PARAMS){
+    document.getElementById("v_"+p.id).textContent=
+      p.id==="fde"?state[p.id].toFixed(2):fmt(state[p.id])+" "+p.unit;
+  }
+  for(const o of OUTS){
+    const el=document.getElementById("out_"+o.id);
+    el.className="out "+o.cls(r);
+    el.querySelector(".v").textContent=o.get(r);
+  }
+  if(selected){const o=OUTS.find(x=>x.id===selected);
+    document.getElementById("detail").textContent=o.d(state,r);}
+  const v=document.getElementById("verdict");
+  const acid=r.exAcid>0?`Acidity exceeded by ${fmt(r.exAcid)} eq/ha/yr (Region ${r.region}).`:"Acidity not exceeded.";
+  const nut=r.exNut>0?`Nutrient nitrogen exceeded by ${fmt(r.exNut)} eq/ha/yr (${fmt1(r.exNutKg)} kg N/ha/yr).`:"Nutrient nitrogen not exceeded.";
+  v.innerHTML=`<b>Verdict for Ndep ${fmt(state.Ndep)} eq/ha/yr (${fmt1(r.NdepKg)} kg N/ha/yr) and Sdep ${fmt(state.Sdep)} eq/ha/yr:</b> ${acid} ${nut}`;
+  drawChart(r);
+}
+if(typeof document!=="undefined"){
+buildSliders();buildOuts();render();
+document.getElementById("chart").addEventListener("pointerdown",e=>{
+  const c=e.currentTarget,rect=c.getBoundingClientRect(),sc=c._scale;if(!sc)return;
+  const px=(e.clientX-rect.left)*c.width/rect.width, py=(e.clientY-rect.top)*c.height/rect.height;
+  const nv=(px-sc.L)/(sc.W-sc.L-sc.R)*sc.xmax;
+  const sv=(sc.H-sc.B-py)/(sc.H-sc.T-sc.B)*sc.ymax;
+  state.Ndep=Math.max(0,Math.min(3000,Math.round(nv/10)*10));
+  state.Sdep=Math.max(0,Math.min(3000,Math.round(sv/10)*10));
+  document.getElementById("s_Ndep").value=state.Ndep;
+  document.getElementById("s_Sdep").value=state.Sdep;
+  render();
+});
+window.addEventListener("resize",render);
+}
+</script>
+</body></html>
