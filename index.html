@@ -57,7 +57,7 @@ sub,sup{font-size:.72em}
 <a class="btn" href="quiz.html">Take the quiz</a>
 <a class="btn alt" href="https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/123_2024_texte_manual_on_methodologies_and_criteria.pdf">Read the official manual (PDF, 341 pages)</a>
 <nav>
-<a href="#definition">Load vs. level</a><a href="#calculator">SMB calculator</a><a href="#empirical">Empirical vs. modelled</a><a href="#mapping">Mapping</a><a href="#levels">Critical levels</a><a href="#dynamic">Dynamic models</a><a href="#exceedance">Exceedance and AAE</a><a href="#uncertainty">Uncertainty</a><a href="#sources">Sources</a>
+<a href="#definition">Load vs. level</a><a href="#model-map">Model map</a><a href="#calculator">SMB calculator</a><a href="#empirical">Empirical CLnut</a><a href="#mapping">Mapping</a><a href="#levels">Critical levels</a><a href="#surface">Surface water</a><a href="#dynamic">Dynamic models</a><a href="#exceedance">Exceedance and AAE</a><a href="#uncertainty">Uncertainty</a><a href="#sources">Sources</a>
 </nav>
 </header>
 <main>
@@ -74,10 +74,25 @@ sub,sup{font-size:.72em}
 <p class="src">Source: UNECE CLRTAP (2024), Chapters 1 and 2 (definitions and the mapping and modelling framework).</p>
 </section>
 
+<section id="model-map">
+<h2>Model map: separate models, not one combined model</h2>
+<p>Each row is a different approach with its own inputs, criterion and output. Only the first row is calculated interactively on this page. The other rows are explained in their own sections so their results are not mistaken for SMB outputs.</p>
+<div class="tblwrap"><table>
+<tr><th>Model or approach</th><th>Question it answers</th><th>Main inputs</th><th>Criterion</th><th>Output</th><th>On this page</th></tr>
+<tr><td><b>Simple mass balance (SMB)</b></td><td>What steady-state S and N deposition protects this soil?</td><td>Weathering, deposition, uptake, N immobilization, denitrification, acceptable N leaching</td><td>Critical ANC leaching or related soil-solution chemistry; acceptable N leaching for nutrient N</td><td>CLmax(S), CLmin(N), CLmax(N), CLnut(N), critical load function and exceedance</td><td><b>Calculator, Section 2</b></td></tr>
+<tr><td><b>Empirical nutrient nitrogen</b></td><td>At what N deposition does harmful ecological change begin in this habitat?</td><td>Field experiments, gradient studies, habitat type, expert judgement</td><td>Observed ecological effect, such as species loss or increased N leaching</td><td>Empirical CLnut(N) range in kg N/ha/yr with reliability rating</td><td>Section 3, not calculated</td></tr>
+<tr><td><b>Critical levels: gases and ozone</b></td><td>What air concentration or stomatal flux causes direct effects?</td><td>SO<sub>2</sub>, NO<sub>x</sub> and NH<sub>3</sub> concentrations; ozone concentration, light, temperature, moisture and phenology for flux</td><td>Direct-effect threshold for vegetation, lichens, crops or materials</td><td>Critical level in µg/m<sup>3</sup>, AOT40 in ppb·h, or POD in mmol/m<sup>2</sup></td><td>Section 5, not calculated</td></tr>
+<tr><td><b>Surface water: SSWC and FAB</b></td><td>What acid deposition protects this lake or stream catchment?</td><td>Runoff, major-ion water chemistry, catchment and lake areas, land cover, terrestrial N sinks, in-lake retention for FAB</td><td>ANC limit for selected aquatic biota</td><td>SSWC critical load of acidity; FAB S and N critical load function for the lake catchment</td><td>Section 6, not calculated</td></tr>
+<tr><td><b>Dynamic models and target loads</b></td><td>When will damage or recovery occur, and what deposition reaches a target by a chosen year?</td><td>Deposition history and scenario, soil pools, cation exchange, weathering, N retention, hydrology, target year</td><td>Chemical target plus target year</td><td>Time path of soil or water chemistry and target load</td><td>Section 7, not calculated</td></tr>
+</table></div>
+<p class="src">Source: UNECE CLRTAP (2024), Chapters 3, 5 and 6. The approaches can be compared or used together in an assessment, but they remain separate models with separate evidence and assumptions.</p>
+</section>
+
 <section id="calculator">
 <h2>2. The simple mass balance (SMB) calculator</h2>
 <div class="disclaimer" role="note"><strong>Disclaimer:</strong> This is an illustrative teaching model. It does not replace empirical calibration, a region- or site-specific field study, measured soil, deposition and receptor data, or expert review for permitting. The calculator implements the steady-state simple mass balance (SMB) only. Empirical critical loads, critical levels, dynamic models and surface-water models are separate approaches described elsewhere on this page; they are not combined into this calculator.</div>
 <p>The SMB model is a steady-state budget for a soil rooting zone. At steady state, inputs equal outputs, so the critical load is the deposition that exactly balances weathering, uptake, immobilization, denitrification, and a chemically defined critical leaching of acid neutralizing capacity (ANC). Move the sliders and watch the outputs and the chart. Tap any output card for an explanation. All fluxes are in eq/ha/yr unless stated.</p>
+<div class="grid grid3"><div class="card"><h3>SMB inputs</h3><p>Soil and vegetation fluxes, nitrogen sinks, deposition scenario and critical ANC leaching.</p></div><div class="card"><h3>SMB criterion</h3><p>Steady-state soil-solution chemistry, represented here by ANCle,crit, plus acceptable nitrogen leaching for CLnut(N).</p></div><div class="card"><h3>SMB outputs</h3><p>CLmax(S), CLmin(N), CLmax(N), CLnut(N), the critical load function and exceedance.</p></div></div>
 <p class="note"><b>Worked example defaults are illustrative.</b> They describe a moderately weathered, moderately sensitive forest soil invented for teaching. They are not measurements from any real site, and a real assessment would derive each term from soil, vegetation, and deposition data for the receptor in question.</p>
 
 <div class="grid grid2">
@@ -115,6 +130,7 @@ sub,sup{font-size:.72em}
 <div class="card"><h3>Modelled: computed from a budget</h3>
 <p>Modelled critical loads, such as the SMB above, are computed site by site from soil, vegetation, and climate data against a chemical criterion, for example a critical aluminium concentration, a base cation to aluminium ratio, or an acceptable nitrogen leaching rate. They are site-specific and respond to management, such as harvest intensity through BCu, but they only protect what the criterion represents.</p></div>
 </div>
+<div class="grid grid3"><div class="card"><h3>Empirical inputs</h3><p>Habitat type and evidence from experiments, gradient studies and expert judgement.</p></div><div class="card"><h3>Empirical criterion</h3><p>Start of a specified harmful ecological effect.</p></div><div class="card"><h3>Empirical output</h3><p>CLnut(N) range in kg N/ha/yr with a reliability rating. This is not an SMB output.</p></div></div>
 <p>In practice the two are used together: the acidity function from the SMB, intersected with the lower of the modelled nutrient nitrogen load and the empirical nitrogen load for the habitat. Examples from the 2022 revision reproduced as Table 5.1 of the manual:</p>
 <div class="tblwrap"><table>
 <tr><th>Ecosystem</th><th>Empirical critical load (kg N/ha/yr)</th><th>Effect when exceeded</th></tr>
@@ -141,6 +157,7 @@ sub,sup{font-size:.72em}
 
 <section id="levels">
 <h2>5. Critical levels for direct effects</h2>
+<div class="grid grid3"><div class="card"><h3>Critical-level inputs</h3><p>Air concentrations for SO<sub>2</sub>, NO<sub>x</sub> and NH<sub>3</sub>; ozone and canopy conditions for stomatal flux.</p></div><div class="card"><h3>Critical-level criterion</h3><p>Direct adverse effect on the specified receptor over the stated averaging or accumulation period.</p></div><div class="card"><h3>Critical-level outputs</h3><p>Concentration limits, AOT40 or POD. These are not deposition critical loads and are not calculated by the SMB.</p></div></div>
 <div class="tblwrap"><table>
 <tr><th>Pollutant</th><th>Receptor</th><th>Critical level</th><th>Averaging time</th></tr>
 <tr><td>SO<sub>2</sub></td><td>Lichens and bryophytes</td><td>10 µg/m<sup>3</sup></td><td>Annual mean</td></tr>
@@ -157,22 +174,33 @@ sub,sup{font-size:.72em}
 <p class="src">Source: UNECE CLRTAP (2024), Chapter 3 (critical levels for SO<sub>2</sub>, NO<sub>x</sub>, NH<sub>3</sub>, and ozone, Sections 3.2 and 3.3, including AOT40 in Section 3.3.7 and POD in Section 3.3.4).</p>
 </section>
 
+<section id="surface">
+<h2>6. Surface-water models: SSWC and FAB</h2>
+<div class="grid grid3"><div class="card"><h3>Surface-water inputs</h3><p>Runoff and major-ion chemistry. FAB also needs lake and catchment areas, land-cover areas, terrestrial nitrogen sinks and in-lake S and N retention.</p></div><div class="card"><h3>Surface-water criterion</h3><p>An ANC limit chosen to protect selected fish or invertebrate communities.</p></div><div class="card"><h3>Surface-water outputs</h3><p>SSWC gives a critical load of acidity. FAB gives S and N critical loads for a lake and its terrestrial catchment.</p></div></div>
+<div class="grid grid2">
+<div class="card"><h3>SSWC: steady-state water chemistry</h3><p>The SSWC model derives a lake or stream critical load of acidity from present-day, preferably flow-weighted annual mean, water chemistry and runoff. It estimates the pre-acidification base-cation flux, including an F-factor for base cations released by ion exchange, then subtracts the ANC limit flux. It is especially suited to dilute, oligotrophic waters on granitic or gneissic bedrock with thin overburden.</p><span class="eq">CL(A) = Q × ([BC*]<sub>0</sub> − [ANC]<sub>limit</sub>)</span></div>
+<div class="card"><h3>FAB: first-order acidity balance</h3><p>The FAB model extends the catchment acidity balance to sulphur and nitrogen for a lake. It tracks deposition, terrestrial nitrogen immobilization, uptake and denitrification, and retention of S and N within the lake. Although FAB is designed to be equivalent to a catchment mass balance and uses SSWC for ANC leaching, it is a separate surface-water model, not the terrestrial SMB calculator above.</p></div>
+</div>
+<p class="src">Source: UNECE CLRTAP (2024), Chapter 5, Sections 5.5.1 and 5.5.3 to 5.5.4 (SSWC derivation, ANC limit, FAB derivation and input data).</p>
+</section>
+
 <section id="dynamic">
-<h2>6. Dynamic models and target loads</h2>
+<h2>7. Dynamic models and target loads</h2>
+<div class="grid grid3"><div class="card"><h3>Dynamic inputs</h3><p>Deposition history and future scenario, soil and water pools, exchange and weathering processes, nitrogen retention, hydrology and target year.</p></div><div class="card"><h3>Dynamic criterion</h3><p>A chemical target to be reached by a specified year, not only at steady state.</p></div><div class="card"><h3>Dynamic outputs</h3><p>Chemistry through time, damage or recovery delay, and a target load. These are not SMB outputs.</p></div></div>
 <p>The SMB is a steady-state model: it says where the system ends up, not when. Soils carry a memory. Decades of acid deposition depleted base cation stores, so even after deposition falls below the critical load, recovery of soil solution chemistry and surface water ANC can lag by years to decades. Conversely, a soil still rich in base cations can absorb exceedance for a time before damage appears. This lag is the <b>delay</b> on both the damage and recovery sides.</p>
 <p><b>Dynamic models</b> such as MAGIC (Model of Acidification of Groundwater in Catchments), and its nitrogen-extended successors, simulate that time path: cation exchange, weathering, sulphate adsorption, nitrogen retention and saturation, and aluminium chemistry year by year. A <b>target load</b> is then the deposition that achieves a chosen chemical target by a chosen target year. Target loads are usually stricter than critical loads when the target year is near, because the soil must not only stop worsening but actively recover. The gap between the critical load function and the target load function is the price of speed.</p>
 <p class="src">Source: UNECE CLRTAP (2024), Chapter 6 (dynamic modelling of acidification and eutrophication, target loads, and recovery).</p>
 </section>
 
 <section id="exceedance">
-<h2>7. Exceedance, maps, and the AAE</h2>
+<h2>8. Exceedance, maps, and the AAE</h2>
 <p><b>Exceedance</b> is deposition minus critical load, when positive. For acidity it is not unique, because protection can be regained by cutting sulphur, nitrogen, or both. The manual defines exceedance as the sum of the nitrogen and sulphur reductions along the shortest path back to the critical load function, which gives the piecewise regions used in the calculator above (Regions 0 to 5 in Chapter 7). For nutrient nitrogen it is simply max(0, Ndep − CLnut(N)).</p>
 <p>An <b>exceedance map</b> shows, for each grid cell, where deposition exceeds the critical loads of the receptors inside it and by how much. To summarize a whole cell or country in one number comparable to deposition, integrated assessment uses the <b>average accumulated exceedance (AAE)</b>: multiply each ecosystem's exceedance by its area, sum over the region (the accumulated exceedance, in eq/yr), then divide by the total ecosystem area to get eq/ha/yr. AAE falls smoothly as emissions fall, which makes it a good objective for cost-optimization in models such as GAINS.</p>
 <p class="src">Source: UNECE CLRTAP (2024), Chapter 7 (exceedance calculations, Sections 7.2 to 7.5, including the AAE definition).</p>
 </section>
 
 <section id="uncertainty">
-<h2>8. Uncertainty</h2>
+<h2>9. Uncertainty</h2>
 <ul>
 <li><b>Weathering rate (BCw)</b> is usually the largest single uncertainty in the SMB. It is estimated from soil texture, mineralogy, and temperature classes, and errors pass straight through to CLmax(S) one-for-one. Try it: move BCw by 200 and watch CLmax(S) move by 200.</li>
 <li><b>The chemical criterion</b> matters as much as the budget. A critical Bc/Al ratio of 1, an aluminium concentration limit, or a pH limit give different ANCle,crit values and different loads for the same soil.</li>
@@ -187,14 +215,14 @@ sub,sup{font-size:.72em}
 
 
 <section id="sources">
-<h2>9. Sources</h2>
+<h2>10. Sources</h2>
 <div class="disclaimer" role="note"><strong>Disclaimer:</strong> This page and its calculator are for education. They do not replace empirical calibration, a region- or site-specific field study, measured soil, deposition and receptor data, or expert review for permitting. The calculator is the steady-state simple mass balance (SMB) only; empirical critical loads, critical levels, dynamic models and surface-water models are separate models and are not combined into it.</div>
 <p><a href="https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/123_2024_texte_manual_on_methodologies_and_criteria.pdf"><b>Official PDF of the manual (German Environment Agency)</b></a></p>
 <ul>
 <li>Bobbink, R., Loran, C., &amp; Tomassen, H. (Eds.). (2022). <i>Review and revision of empirical critical loads of nitrogen for Europe</i>. German Environment Agency.</li>
 <li>UNECE Convention on Long-range Transboundary Air Pollution. (2024). <i>Manual on methodologies and criteria for modelling and mapping critical loads and levels and air pollution effects, risks, and trends</i> (Update 2024; Texte 123/2024). German Environment Agency.</li>
 </ul>
-<p>Chapter map used on this page: definitions and framework (Chapters 1 to 2), critical levels and ozone (Chapter 3), materials (Chapter 4), critical loads including empirical loads and the SMB (Chapter 5), dynamic models and target loads (Chapter 6), exceedance and AAE (Chapter 7), mapping, uncertainty, and integrated assessment (Chapter 8).</p>
+<p>Chapter map used on this page: definitions and framework (Chapters 1 to 2), critical levels and ozone (Chapter 3), materials (Chapter 4), critical loads including empirical loads, the SMB and surface-water SSWC/FAB models (Chapter 5), dynamic models and target loads (Chapter 6), exceedance and AAE (Chapter 7), mapping, uncertainty, and integrated assessment (Chapter 8).</p>
 <p><a class="btn" href="quiz.html">Take the quiz</a></p>
 </section>
 </main>
@@ -263,7 +291,7 @@ const OUTS=[
  {id:"CLnutN",k:"CLnut(N)",u:"eq/ha/yr",get:r=>fmt(r.CLnutN),cls:()=>"", 
   d:(s,r)=>`Eutrophication limit for nutrient nitrogen: Ni plus Nu (${fmt(r.CLminN)}) plus acceptable leaching Nle,acc (${fmt(s.Nleacc)}) divided by (1 minus fde), giving ${fmt(r.CLnutN)} eq/ha/yr, which is ${fmt1(r.CLnutKg)} kg N/ha/yr. Compare this with the empirical ranges in Section 3.`},
  {id:"exAcid",k:"Acidity exceedance",u:"eq/ha/yr",get:r=>fmt(r.exAcid),cls:r=>r.exAcid>0?"bad":"good",
-  d:(s,r)=>r.exAcid>0?`The deposition point (N ${fmt(s.Ndep)}, S ${fmt(s.Sdep)}) sits above the critical load function in Region ${r.region} of the manual. The shortest path back needs a nitrogen cut of ${fmt(r.exN)} and a sulphur cut of ${fmt(r.exS)} eq/ha/yr, totalling ${fmt(r.exAcid)} eq/ha/yr. Other combinations along the function also restore protection; exceedance is defined by the shortest path.`:`The deposition point (N ${fmt(s.Ndep)}, S ${fmt(s.Sdep)}) is on or below the critical load function (Region 0), so acidity exceedance is zero at steady state. Dynamic recovery may still lag, as Section 6 explains.`},
+  d:(s,r)=>r.exAcid>0?`The deposition point (N ${fmt(s.Ndep)}, S ${fmt(s.Sdep)}) sits above the critical load function in Region ${r.region} of the manual. The shortest path back needs a nitrogen cut of ${fmt(r.exN)} and a sulphur cut of ${fmt(r.exS)} eq/ha/yr, totalling ${fmt(r.exAcid)} eq/ha/yr. Other combinations along the function also restore protection; exceedance is defined by the shortest path.`:`The deposition point (N ${fmt(s.Ndep)}, S ${fmt(s.Sdep)}) is on or below the critical load function (Region 0), so acidity exceedance is zero at steady state. Dynamic recovery may still lag, as Section 7 explains.`},
  {id:"exNut",k:"Nutrient N exceedance",u:"eq/ha/yr",get:r=>fmt(r.exNut),cls:r=>r.exNut>0?"bad":"good",
   d:(s,r)=>r.exNut>0?`Nitrogen deposition ${fmt(s.Ndep)} eq/ha/yr (${fmt1(r.NdepKg)} kg N/ha/yr) exceeds CLnut(N) ${fmt(r.CLnutN)} eq/ha/yr (${fmt1(r.CLnutKg)} kg N/ha/yr) by ${fmt(r.exNut)} eq/ha/yr, or ${fmt1(r.exNutKg)} kg N/ha/yr. Eutrophication risk remains even if acidity is fixed by cutting sulphur alone.`:`Nitrogen deposition ${fmt(s.Ndep)} eq/ha/yr (${fmt1(r.NdepKg)} kg N/ha/yr) is at or below CLnut(N) ${fmt(r.CLnutN)} eq/ha/yr (${fmt1(r.CLnutKg)} kg N/ha/yr), so nutrient nitrogen exceedance is zero.`}
 ];
