@@ -2,7 +2,7 @@
 <html lang="en-CA"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Critical Loads and Levels: An Interactive Guide</title>
-<meta name="description" content="Interactive critical loads calculator and guide based on the UNECE CLRTAP Mapping Manual, Update 2024: simple mass balance, critical load function, exceedance, critical levels, mapping, and dynamic models.">
+<meta name="description" content="Separate interactive calculators for SMB terrestrial acidity, empirical nutrient nitrogen, critical levels, SSWC and FAB surface-water acidity, and illustrative dynamic recovery, based on the UNECE CLRTAP Mapping Manual, Update 2024.">
 <style>
 :root{--bg:#0c1210;--panel:#141e1a;--panel2:#1a2621;--ink:#e8f0ec;--mut:#a7bcb1;--acc:#5fd08a;--acc2:#58a6ff;--warn:#ff7b72;--amber:#e3b341;--line:#2a3a33}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
@@ -47,17 +47,24 @@ ul{padding-left:1.25em}li{margin:.3em 0}
 .note{border-left:4px solid var(--amber);padding:6px 12px;background:rgba(227,179,65,.07);border-radius:0 10px 10px 0}
 .disclaimer{border:2px solid var(--amber);background:rgba(227,179,65,.12);border-radius:12px;padding:14px 16px;margin:14px 0}
 .disclaimer strong{color:var(--amber)}
+select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#0a0f0d;color:var(--ink);font:inherit;padding:9px 11px;margin:4px 0 10px}
+.select-label{display:block;font-weight:700;margin-top:8px}
+.calc{border:1px solid var(--acc);border-radius:14px;padding:16px;margin:16px 0;background:rgba(95,208,138,.04)}
+.calc>h3{margin-top:0}
+.calc-out{background:#0a0f0d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+.calc-out p{margin:.35em 0}.calc-out .big{font-size:1.2rem;font-weight:750}
+.good-text{color:var(--acc)}.bad-text{color:var(--warn)}.warn-text{color:var(--amber)}
 footer{color:var(--mut);font-size:.9rem}
 sub,sup{font-size:.72em}
 </style></head>
 <body>
 <header>
 <h1>Critical Loads and Levels</h1>
-<p class="sub">How much air pollution can an ecosystem take before significant harmful effects occur, according to present knowledge? This page explains the concept, lets you run the simple mass balance (SMB) model yourself, plots the critical load function, and walks through mapping, critical levels, dynamic models, exceedance, and uncertainty. It follows the UNECE Convention on Long-range Transboundary Air Pollution (CLRTAP) Mapping Manual, Update 2024.</p>
+<p class="sub">How much air pollution can an ecosystem take before significant harmful effects occur, according to present knowledge? This page explains the concept and gives each model its own calculator: SMB for the terrestrial critical load of acidity, an empirical nutrient nitrogen lookup, critical levels for direct effects, SSWC and FAB for surface-water acidity, and a simplified dynamic recovery illustration. It also walks through mapping, exceedance, and uncertainty. It follows the UNECE Convention on Long-range Transboundary Air Pollution (CLRTAP) Mapping Manual, Update 2024.</p>
 <a class="btn" href="quiz.html">Take the quiz</a>
 <a class="btn alt" href="https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/123_2024_texte_manual_on_methodologies_and_criteria.pdf">Read the official manual (PDF, 341 pages)</a>
 <nav>
-<a href="#definition">Load vs. level</a><a href="#model-map">Model map</a><a href="#calculator">SMB calculator</a><a href="#empirical">Empirical CLnut</a><a href="#mapping">Mapping</a><a href="#levels">Critical levels</a><a href="#surface">Surface water</a><a href="#dynamic">Dynamic models</a><a href="#exceedance">Exceedance and AAE</a><a href="#uncertainty">Uncertainty</a><a href="#sources">Sources</a>
+<a href="#definition">Load vs. level</a><a href="#model-map">Model map</a><a href="#calculator">SMB acidity calculator</a><a href="#empirical">Empirical CLnut calculator</a><a href="#mapping">Mapping</a><a href="#levels">Critical levels calculator</a><a href="#surface">SSWC and FAB calculators</a><a href="#dynamic">Dynamic recovery calculator</a><a href="#exceedance">Exceedance and AAE</a><a href="#uncertainty">Uncertainty</a><a href="#sources">Sources</a>
 </nav>
 </header>
 <main>
@@ -75,63 +82,74 @@ sub,sup{font-size:.72em}
 </section>
 
 <section id="model-map">
-<h2>Model map: separate models, not one combined model</h2>
-<p>Each row is a different approach with its own inputs, criterion and output. Only the first row is calculated interactively on this page. The other rows are explained in their own sections so their results are not mistaken for SMB outputs.</p>
+<h2>Model map: each model has its own calculation</h2>
+<p>These are separate models, not one combined model. Each row names the calculation or lookup used by that model, its criterion, and its output. The SMB calculator is specifically the <b>terrestrial critical load of acidity</b> calculation. Its CLnut(N) line is a separate modelled nutrient nitrogen criterion, and it is not the empirical CLnut(N) lookup in Section 3.</p>
 <div class="tblwrap"><table>
-<tr><th>Model or approach</th><th>Question it answers</th><th>Main inputs</th><th>Criterion</th><th>Output</th><th>On this page</th></tr>
-<tr><td><b>Simple mass balance (SMB)</b></td><td>What steady-state S and N deposition protects this soil?</td><td>Weathering, deposition, uptake, N immobilization, denitrification, acceptable N leaching</td><td>Critical ANC leaching or related soil-solution chemistry; acceptable N leaching for nutrient N</td><td>CLmax(S), CLmin(N), CLmax(N), CLnut(N), critical load function and exceedance</td><td><b>Calculator, Section 2</b></td></tr>
-<tr><td><b>Empirical nutrient nitrogen</b></td><td>At what N deposition does harmful ecological change begin in this habitat?</td><td>Field experiments, gradient studies, habitat type, expert judgement</td><td>Observed ecological effect, such as species loss or increased N leaching</td><td>Empirical CLnut(N) range in kg N/ha/yr with reliability rating</td><td>Section 3, not calculated</td></tr>
-<tr><td><b>Critical levels: gases and ozone</b></td><td>What air concentration or stomatal flux causes direct effects?</td><td>SO<sub>2</sub>, NO<sub>x</sub> and NH<sub>3</sub> concentrations; ozone concentration, light, temperature, moisture and phenology for flux</td><td>Direct-effect threshold for vegetation, lichens, crops or materials</td><td>Critical level in µg/m<sup>3</sup>, AOT40 in ppb·h, or POD in mmol/m<sup>2</sup></td><td>Section 5, not calculated</td></tr>
-<tr><td><b>Surface water: SSWC and FAB</b></td><td>What acid deposition protects this lake or stream catchment?</td><td>Runoff, major-ion water chemistry, catchment and lake areas, land cover, terrestrial N sinks, in-lake retention for FAB</td><td>ANC limit for selected aquatic biota</td><td>SSWC critical load of acidity; FAB S and N critical load function for the lake catchment</td><td>Section 6, not calculated</td></tr>
-<tr><td><b>Dynamic models and target loads</b></td><td>When will damage or recovery occur, and what deposition reaches a target by a chosen year?</td><td>Deposition history and scenario, soil pools, cation exchange, weathering, N retention, hydrology, target year</td><td>Chemical target plus target year</td><td>Time path of soil or water chemistry and target load</td><td>Section 7, not calculated</td></tr>
+<tr><th>Model</th><th>Calculation or lookup</th><th>Criterion</th><th>Output</th><th>Calculator</th></tr>
+<tr><td><b>SMB: terrestrial acidity</b></td><td>Steady-state soil mass-balance equations for CLmax(S), CLmin(N) and CLmax(N), giving the acidity critical load function. A separate nutrient criterion equation gives modelled CLnut(N).</td><td>Critical ANC leaching or related soil-solution chemistry for acidity; acceptable N leaching for modelled CLnut(N)</td><td>Terrestrial acidity function and acidity exceedance; separately, modelled nutrient N exceedance</td><td><b>Section 2</b></td></tr>
+<tr><td><b>Empirical nutrient nitrogen</b></td><td>Lookup of the Table 5.1 habitat range, then comparison with N deposition. No SMB equation is used.</td><td>Observed start of harmful ecological change</td><td>Empirical CLnut(N) range, reliability, and amount below, within or above the range</td><td><b>Section 3</b></td></tr>
+<tr><td><b>Critical levels: gases and ozone</b></td><td>Lookup for SO<sub>2</sub>, NO<sub>x</sub> and NH<sub>3</sub> concentration levels; AOT40 accumulation above 40 ppb; simplified POD accumulation of stomatal flux above threshold Y</td><td>Direct adverse effect over the stated averaging or accumulation period</td><td>Concentration ratio and exceedance, AOT40, or POD</td><td><b>Section 5</b></td></tr>
+<tr><td><b>SSWC: surface-water acidity</b></td><td>CL(A) = Q × ([BC*]<sub>0</sub> − [ANC]<sub>limit</sub>)</td><td>ANC limit for selected aquatic biota</td><td>Lake or stream critical load of acidity and present-day acidity exceedance</td><td><b>Section 6</b></td></tr>
+<tr><td><b>FAB: lake-catchment acidity</b></td><td>Piecewise first-order acidity balance for S and N, with land-cover fractions, terrestrial N sinks and in-lake retention</td><td>ANC limit for selected aquatic biota</td><td>FAB CLmax(S), CLmax(N), acidity balance and allowable S at the chosen N deposition</td><td><b>Section 6</b></td></tr>
+<tr><td><b>Dynamic models and target loads</b></td><td>Full models simulate soil and water pools through time and solve iteratively for a target load. The page calculator is a simplified first-order recovery illustration, not VSD or MAGIC.</td><td>Chemical target reached by a specified year</td><td>Illustrative equilibrium state, recovery time, state at the horizon and target load</td><td><b>Section 7</b></td></tr>
 </table></div>
-<p class="src">Source: UNECE CLRTAP (2024), Chapters 3, 5 and 6. The approaches can be compared or used together in an assessment, but they remain separate models with separate evidence and assumptions.</p>
+<p class="src">Source: UNECE CLRTAP (2024), Chapters 3, 5 and 6. Models can be compared in an assessment, but a result from one model must not be relabelled as a result from another.</p>
 </section>
 
 <section id="calculator">
-<h2>2. The simple mass balance (SMB) calculator</h2>
-<div class="disclaimer" role="note"><strong>Disclaimer:</strong> This is an illustrative teaching model. It does not replace empirical calibration, a region- or site-specific field study, measured soil, deposition and receptor data, or expert review for permitting. The calculator implements the steady-state simple mass balance (SMB) only. Empirical critical loads, critical levels, dynamic models and surface-water models are separate approaches described elsewhere on this page; they are not combined into this calculator.</div>
-<p>The SMB model is a steady-state budget for a soil rooting zone. At steady state, inputs equal outputs, so the critical load is the deposition that exactly balances weathering, uptake, immobilization, denitrification, and a chemically defined critical leaching of acid neutralizing capacity (ANC). Move the sliders and watch the outputs and the chart. Tap any output card for an explanation. All fluxes are in eq/ha/yr unless stated.</p>
-<div class="grid grid3"><div class="card"><h3>SMB inputs</h3><p>Soil and vegetation fluxes, nitrogen sinks, deposition scenario and critical ANC leaching.</p></div><div class="card"><h3>SMB criterion</h3><p>Steady-state soil-solution chemistry, represented here by ANCle,crit, plus acceptable nitrogen leaching for CLnut(N).</p></div><div class="card"><h3>SMB outputs</h3><p>CLmax(S), CLmin(N), CLmax(N), CLnut(N), the critical load function and exceedance.</p></div></div>
+<h2>2. SMB calculator: terrestrial critical load of acidity</h2>
+<div class="disclaimer" role="note"><strong>Disclaimer:</strong> This is an illustrative teaching model. It does not replace empirical calibration, a region- or site-specific field study, measured soil, deposition and receptor data, or expert review for permitting. This calculator implements the steady-state simple mass balance (SMB) for the <b>terrestrial critical load of acidity</b>. The modelled CLnut(N) output uses a separate nutrient nitrogen criterion and acceptable N leaching; it is not an empirical CLnut(N) lookup. Empirical critical loads, critical levels, dynamic models and surface-water models have their own calculators elsewhere on this page and are not combined into the SMB.</div>
+<p>The SMB acidity model is a steady-state budget for a soil rooting zone. At steady state, inputs equal outputs, so CLmax(S), CLmin(N) and CLmax(N) define the deposition combinations that exactly meet the chosen soil-solution acidity criterion, represented here by critical ANC leaching. The separate modelled CLnut(N) calculation instead asks how much nitrogen can be immobilized, taken up and acceptably leached without exceeding the nutrient nitrogen criterion. Move the sliders and watch the outputs and chart. Tap any output card for its calculation. All fluxes are in eq/ha/yr unless stated.</p>
+<div class="grid grid3"><div class="card"><h3>SMB acidity inputs</h3><p>Base cation deposition and weathering, chloride deposition, net base cation uptake, nitrogen retention terms, deposition scenario and ANCle,crit.</p></div><div class="card"><h3>Two distinct criteria</h3><p><b>Acidity:</b> steady-state soil-solution chemistry through ANCle,crit. <b>Modelled nutrient N:</b> acceptable nitrogen leaching, Nle,acc. They answer different questions.</p></div><div class="card"><h3>SMB outputs, labelled by criterion</h3><p><b>Acidity:</b> CLmax(S), CLmin(N), CLmax(N), acidity function and acidity exceedance. <b>Nutrient N:</b> modelled CLnut(N) and nutrient N exceedance.</p></div></div>
 <p class="note"><b>Worked example defaults are illustrative.</b> They describe a moderately weathered, moderately sensitive forest soil invented for teaching. They are not measurements from any real site, and a real assessment would derive each term from soil, vegetation, and deposition data for the receptor in question.</p>
 
 <div class="grid grid2">
 <div>
-<h3>Soil and vegetation terms</h3>
+<h3>SMB acidity budget terms</h3>
 <div id="slidersA"></div>
 </div>
 <div>
-<h3>Nitrogen terms and deposition</h3>
+<h3>Nitrogen retention, nutrient criterion and deposition</h3>
 <div id="slidersB"></div>
 </div>
 </div>
 
-<span class="eq">CLmax(S) = BCdep − Cldep + BCw − BCu − ANCle,crit</span>
-<span class="eq">CLmin(N) = Ni + Nu &nbsp; CLmax(N) = CLmin(N) + CLmax(S) / (1 − fde)</span>
-<span class="eq">CLnut(N) = Ni + Nu + Nle,acc / (1 − fde)</span>
+<span class="eq"><b>SMB acidity calculation:</b> CLmax(S) = BCdep − Cldep + BCw − BCu − ANCle,crit</span>
+<span class="eq"><b>SMB acidity function anchors:</b> CLmin(N) = Ni + Nu &nbsp; CLmax(N) = CLmin(N) + CLmax(S) / (1 − fde)</span>
+<span class="eq"><b>Separate modelled nutrient-N criterion:</b> CLnut(N) = Ni + Nu + Nle,acc / (1 − fde)</span>
 
 <div class="outs" id="outs"></div>
 <div id="detail" aria-live="polite">Tap an output card above to see what it means and how it is computed from the current slider values.</div>
 
-<h3>The critical load function</h3>
-<p>Because sulphur and nitrogen both acidify, there is no single acidity critical load. There is a <b>critical load function</b>: every (N, S) deposition pair on or below the line protects the soil. Nitrogen below CLmin(N) is fully retained by immobilization and uptake, so the soil tolerates the full CLmax(S). Beyond CLmin(N), each extra equivalent of nitrogen that leaches or denitrifies in the fraction (1 − fde) must be offset by less sulphur. The dashed vertical line is CLnut(N), the separate eutrophication limit. The dot is your deposition scenario.</p>
+<h3>The SMB acidity critical load function</h3>
+<p>Because sulphur and nitrogen both acidify, the SMB acidity result is a <b>critical load function</b>, not one number: every (N, S) deposition pair on or below the green line meets the acidity criterion. Nitrogen below CLmin(N) is fully retained by immobilization and uptake, so the soil tolerates the full CLmax(S). Beyond CLmin(N), acidifying nitrogen must be offset by less sulphur. The dashed vertical line is the separate modelled CLnut(N) nutrient criterion. A deposition point can pass acidity and fail nutrient nitrogen, or the reverse. The dot is your deposition scenario.</p>
 <canvas id="chart" width="920" height="560" aria-label="Chart of the critical load function with nitrogen deposition on the horizontal axis and sulphur deposition on the vertical axis"></canvas>
-<p class="legend"><span class="sw" style="background:rgba(95,208,138,.35)"></span>Protected (non-exceedance) region<span class="sw" style="background:#5fd08a"></span>Critical load function<span class="sw" style="background:#e3b341"></span>CLnut(N)<span class="sw" style="background:#58a6ff"></span>Deposition point. Tap the chart to move the deposition point.</p>
+<p class="legend"><span class="sw" style="background:rgba(95,208,138,.35)"></span>SMB acidity protected region<span class="sw" style="background:#5fd08a"></span>SMB acidity function<span class="sw" style="background:#e3b341"></span>Modelled CLnut(N), separate nutrient criterion<span class="sw" style="background:#58a6ff"></span>Deposition point. Tap the chart to move the deposition point.</p>
 <p id="verdict" aria-live="polite"></p>
-<p><b>Units.</b> Equivalents count charge, which is what acidification cares about. For nitrogen, 1,000 eq of N equals 14 kg N, because one mole of N atoms weighs 14 g and carries one equivalent in this accounting. So a CLnut(N) of 586 eq/ha/yr is 8.2 kg N/ha/yr. Sulphur converts at 16 kg S per 1,000 eq.</p>
-<p class="src">Source: UNECE CLRTAP (2024), Chapter 5, Section 5.3.2 (SMB model for terrestrial ecosystems, equations V.20 to V.30 and Figure 5.4); exceedance regions from Chapter 7, Section 7.4.</p>
+<p><b>Units.</b> Equivalents count charge, which is what acidification cares about. For nitrogen, 1,000 eq of N equals 14 kg N, because one mole of N atoms weighs 14 g and carries one equivalent in this accounting. So a modelled CLnut(N) of 586 eq/ha/yr is 8.2 kg N/ha/yr. Sulphur converts at 16 kg S per 1,000 eq.</p>
+<p class="src">Source: UNECE CLRTAP (2024), Chapter 5, Section 5.3.2 (SMB terrestrial acidity and modelled nutrient nitrogen equations V.20 to V.30 and Figure 5.4); acidity exceedance regions from Chapter 7, Section 7.4.</p>
 </section>
 
 <section id="empirical">
-<h2>3. Empirical vs. modelled critical loads</h2>
+<h2>3. Empirical CLnut(N) lookup calculator: nutrient nitrogen</h2>
 <div class="grid grid2">
 <div class="card"><h3>Empirical: read off from experiments</h3>
 <p>Empirical critical loads for nutrient nitrogen come from field experiments, gradient studies, and expert judgement about the deposition range where harmful change begins, such as loss of characteristic species or increased nitrogen leaching. They are assigned by ecosystem type, are expressed in kg N/ha/yr, and carry a reliability rating. They capture biodiversity effects that a soil chemistry budget cannot.</p></div>
-<div class="card"><h3>Modelled: computed from a budget</h3>
-<p>Modelled critical loads, such as the SMB above, are computed site by site from soil, vegetation, and climate data against a chemical criterion, for example a critical aluminium concentration, a base cation to aluminium ratio, or an acceptable nitrogen leaching rate. They are site-specific and respond to management, such as harvest intensity through BCu, but they only protect what the criterion represents.</p></div>
+<div class="card"><h3>Modelled CLnut(N): computed from a nitrogen budget</h3>
+<p>The modelled CLnut(N) in Section 2 is computed from nitrogen immobilization, uptake, denitrification and acceptable N leaching. It is not the empirical habitat lookup below. The SMB acidity outputs are a different calculation again, based on the soil acidity criterion.</p></div>
 </div>
-<div class="grid grid3"><div class="card"><h3>Empirical inputs</h3><p>Habitat type and evidence from experiments, gradient studies and expert judgement.</p></div><div class="card"><h3>Empirical criterion</h3><p>Start of a specified harmful ecological effect.</p></div><div class="card"><h3>Empirical output</h3><p>CLnut(N) range in kg N/ha/yr with a reliability rating. This is not an SMB output.</p></div></div>
-<p>In practice the two are used together: the acidity function from the SMB, intersected with the lower of the modelled nutrient nitrogen load and the empirical nitrogen load for the habitat. Examples from the 2022 revision reproduced as Table 5.1 of the manual:</p>
+<div class="grid grid3"><div class="card"><h3>Empirical lookup inputs</h3><p>Ecosystem type from Table 5.1 and total nitrogen deposition in kg N/ha/yr.</p></div><div class="card"><h3>Empirical criterion</h3><p>Start of the specified harmful ecological effect for that ecosystem.</p></div><div class="card"><h3>Empirical lookup output</h3><p>CLnut(N) range and reliability, plus whether deposition is below, within or above the range. This is not an SMB output.</p></div></div>
+<div class="calc" id="empirical-calculator">
+<h3>Empirical CLnut(N) calculator: lookup, then compare</h3>
+<p><b>Calculation:</b> select the ecosystem to look up its 2022 empirical range, then compare nitrogen deposition with the lower and upper ends. Below the range is below the empirical critical load range. Within the range is uncertain and site dependent, because harmful change may begin anywhere in that interval. Above the upper end is exceedance of the full range. The protective planning value is normally the lower end unless site evidence supports another value in the range.</p>
+<span class="eq">Amount above upper end = max(0, Ndep − CLnut,upper) &nbsp; Amount above lower end = max(0, Ndep − CLnut,lower)</span>
+<label class="select-label" for="empEco">Ecosystem type, Table 5.1 (2022)</label>
+<select id="empEco"></select>
+<div id="empSliders"></div>
+<div class="calc-out" id="empOut" aria-live="polite"></div>
+<p class="note"><b>Lookup disclaimer:</b> this is a habitat range, not a site measurement. Ecosystem classification, local deposition, management and field evidence determine where a real site sits in the range.</p>
+</div>
+<p>In practice the empirical lookup and modelled calculations are compared, not merged: the SMB acidity function is assessed beside the lower of the modelled CLnut(N) and the empirical CLnut(N) for the habitat, with each result retaining its own criterion. Examples from the 2022 revision reproduced as Table 5.1 of the manual:</p>
 <div class="tblwrap"><table>
 <tr><th>Ecosystem</th><th>Empirical critical load (kg N/ha/yr)</th><th>Effect when exceeded</th></tr>
 <tr><td>Alpine and sub-Arctic clear-water lakes</td><td>2 to 4</td><td>Increased algal productivity; shift of phytoplankton nutrient limitation from N to P</td></tr>
@@ -156,8 +174,28 @@ sub,sup{font-size:.72em}
 </section>
 
 <section id="levels">
-<h2>5. Critical levels for direct effects</h2>
-<div class="grid grid3"><div class="card"><h3>Critical-level inputs</h3><p>Air concentrations for SO<sub>2</sub>, NO<sub>x</sub> and NH<sub>3</sub>; ozone and canopy conditions for stomatal flux.</p></div><div class="card"><h3>Critical-level criterion</h3><p>Direct adverse effect on the specified receptor over the stated averaging or accumulation period.</p></div><div class="card"><h3>Critical-level outputs</h3><p>Concentration limits, AOT40 or POD. These are not deposition critical loads and are not calculated by the SMB.</p></div></div>
+<h2>5. Critical levels calculator: direct effects in air</h2>
+<div class="grid grid3"><div class="card"><h3>Critical-level inputs</h3><p>Measured or modelled air concentration for the gas lookup; hourly ozone for AOT40; stomatal ozone flux and threshold Y for POD.</p></div><div class="card"><h3>Critical-level criterion</h3><p>Direct adverse effect on the specified receptor over the stated averaging or accumulation period.</p></div><div class="card"><h3>Critical-level outputs</h3><p>Concentration ratio and exceedance, AOT40, or POD. These are not deposition critical loads and are not SMB, SSWC or FAB outputs.</p></div></div>
+<div class="calc" id="levels-calculator">
+<h3>Gas critical-level calculator: lookup, then compare</h3>
+<p><b>Calculation:</b> select pollutant, receptor and averaging period to look up the critical level, then compare a concentration averaged over that same period. A short-term measurement must not be compared with an annual-mean level.</p>
+<span class="eq">Exceedance = max(0, concentration − critical level) &nbsp; Ratio = concentration / critical level</span>
+<label class="select-label" for="gasLevel">Pollutant, receptor and averaging period</label>
+<select id="gasLevel"></select>
+<div id="gasSliders"></div>
+<div class="calc-out" id="gasOut" aria-live="polite"></div>
+</div>
+<div class="calc" id="ozone-calculator">
+<h3>Ozone calculator: simplified AOT40 and POD accumulations</h3>
+<p><b>AOT40 calculation:</b> the manual sums hourly daylight ozone above 40 ppb over the receptor accumulation period. This teaching version assumes one constant hourly concentration for the selected daylight hours. <b>POD calculation:</b> the manual accumulates hourly stomatal flux Fst above threshold Y, with Fst modelled by DO3SE from ozone, weather, soil moisture and phenology. This teaching version assumes one constant Fst and compares POD with a criterion you select; it is not a DO3SE run.</p>
+<span class="eq">AOT40 = Σ max(hourly O<sub>3</sub> − 40 ppb, 0) &nbsp; POD<sub>Y</sub> = Σ max(Fst − Y, 0) × 3600 / 1,000,000</span>
+<label class="select-label" for="aotLevel">AOT40 receptor criterion, Table 3.17</label>
+<select id="aotLevel"></select>
+<div id="ozoneSliders"></div>
+<div class="calc-out" id="ozoneOut" aria-live="polite"></div>
+<p class="note"><b>Simplification disclaimer:</b> constant concentration and constant stomatal flux are teaching assumptions. A real assessment uses hourly ozone and, for POD, species or vegetation parameters and environmental controls on stomatal conductance.</p>
+</div>
+<h3>Gas critical-level lookup table</h3>
 <div class="tblwrap"><table>
 <tr><th>Pollutant</th><th>Receptor</th><th>Critical level</th><th>Averaging time</th></tr>
 <tr><td>SO<sub>2</sub></td><td>Lichens and bryophytes</td><td>10 µg/m<sup>3</sup></td><td>Annual mean</td></tr>
@@ -175,26 +213,53 @@ sub,sup{font-size:.72em}
 </section>
 
 <section id="surface">
-<h2>6. Surface-water models: SSWC and FAB</h2>
-<div class="grid grid3"><div class="card"><h3>Surface-water inputs</h3><p>Runoff and major-ion chemistry. FAB also needs lake and catchment areas, land-cover areas, terrestrial nitrogen sinks and in-lake S and N retention.</p></div><div class="card"><h3>Surface-water criterion</h3><p>An ANC limit chosen to protect selected fish or invertebrate communities.</p></div><div class="card"><h3>Surface-water outputs</h3><p>SSWC gives a critical load of acidity. FAB gives S and N critical loads for a lake and its terrestrial catchment.</p></div></div>
+<h2>6. Surface-water acidity calculators: SSWC and FAB</h2>
+<div class="grid grid3"><div class="card"><h3>SSWC inputs</h3><p>Runoff Q, estimated pre-acidification base cation concentration [BC*]<sub>0</sub>, ANC limit, sulphur deposition and measured N leaching for present-day exceedance.</p></div><div class="card"><h3>FAB inputs</h3><p>The SSWC acidity capacity plus forest and grass/heath fractions, terrestrial N sinks, denitrification, in-lake S and N retention, and S and N deposition.</p></div><div class="card"><h3>Surface-water criterion and outputs</h3><p>Both protect the chosen ANC limit. SSWC gives CL(A). FAB gives a lake-catchment S and N acidity function, CLmax(S), CLmax(N), balance margin and allowable S at the chosen N deposition.</p></div></div>
 <div class="grid grid2">
 <div class="card"><h3>SSWC: steady-state water chemistry</h3><p>The SSWC model derives a lake or stream critical load of acidity from present-day, preferably flow-weighted annual mean, water chemistry and runoff. It estimates the pre-acidification base-cation flux, including an F-factor for base cations released by ion exchange, then subtracts the ANC limit flux. It is especially suited to dilute, oligotrophic waters on granitic or gneissic bedrock with thin overburden.</p><span class="eq">CL(A) = Q × ([BC*]<sub>0</sub> − [ANC]<sub>limit</sub>)</span></div>
 <div class="card"><h3>FAB: first-order acidity balance</h3><p>The FAB model extends the catchment acidity balance to sulphur and nitrogen for a lake. It tracks deposition, terrestrial nitrogen immobilization, uptake and denitrification, and retention of S and N within the lake. Although FAB is designed to be equivalent to a catchment mass balance and uses SSWC for ANC leaching, it is a separate surface-water model, not the terrestrial SMB calculator above.</p></div>
 </div>
-<p class="src">Source: UNECE CLRTAP (2024), Chapter 5, Sections 5.5.1 and 5.5.3 to 5.5.4 (SSWC derivation, ANC limit, FAB derivation and input data).</p>
+<div class="calc" id="sswc-calculator">
+<h3>SSWC calculator: lake or stream critical load of acidity</h3>
+<p><b>Calculation:</b> SSWC converts the difference between pre-acidification base cation concentration and the ANC limit into an annual acidity capacity using runoff. Present-day exceedance then compares sulphur deposition plus measured nitrogen leaching with CL(A). It does not model future nitrogen retention; that is the FAB calculation below.</p>
+<span class="eq">CL(A) = 10 × Q × ([BC*]<sub>0</sub> − [ANC]<sub>limit</sub>) eq/ha/yr, with Q in m/yr and concentrations in µeq/L (meq/m<sup>3</sup>)</span>
+<span class="eq">Present-day SSWC exceedance = max(0, Sdep + Nle − CL(A))</span>
+<div id="sswcSliders"></div>
+<div class="calc-out" id="sswcOut" aria-live="polite"></div>
+<p class="note"><b>SSWC disclaimer:</b> [BC*]<sub>0</sub> is not usually measured directly. In a real SSWC assessment it is reconstructed from present-day flow-weighted chemistry using the F-factor and non-anthropogenic sulphate assumptions in the manual.</p>
+</div>
+<div class="calc" id="fab-calculator">
+<h3>FAB calculator: lake-catchment S and N acidity balance</h3>
+<p><b>Calculation:</b> FAB starts with the same ANC acidity capacity, Lcrit, then applies its own piecewise nitrogen balance. Forest and grass/heath fractions determine how much deposited N is immobilized, taken up or denitrified before reaching the lake. In-lake retention factors reduce the S and N reaching the outlet. The remaining catchment fraction is lake plus bare rock, where deposition enters unchanged.</p>
+<span class="eq">Lcrit = 10 × Q × ([BC*]<sub>0</sub> − [ANC]<sub>limit</sub>)</span>
+<span class="eq">(1 − ρ<sub>S</sub>)Sdep + (1 − ρ<sub>N</sub>)[(1 − f − g)Ndep + f(1 − fde)(Ndep − Ni − Nu)<sup>+</sup> + g(1 − fde)(Ndep − Ni)<sup>+</sup>] = Lcrit</span>
+<div id="fabSliders"></div>
+<div class="calc-out" id="fabOut" aria-live="polite"></div>
+<p class="note"><b>FAB disclaimer:</b> this implements the manual steady-state FAB balance for a small headwater lake catchment. It does not replace catchment mapping, measured chemistry, retention estimation or field calibration. Forest plus grass/heath fractions cannot exceed the whole catchment.</p>
+</div>
+<p class="src">Source: UNECE CLRTAP (2024), Chapter 5, Sections 5.5.1 and 5.5.3 to 5.5.4 (SSWC equations V.52 to V.65, FAB equations V.75 to V.91, ANC limit and input data); present-day SSWC exceedance from Chapter 7, Section 7.6.1.</p>
 </section>
 
 <section id="dynamic">
-<h2>7. Dynamic models and target loads</h2>
-<div class="grid grid3"><div class="card"><h3>Dynamic inputs</h3><p>Deposition history and future scenario, soil and water pools, exchange and weathering processes, nitrogen retention, hydrology and target year.</p></div><div class="card"><h3>Dynamic criterion</h3><p>A chemical target to be reached by a specified year, not only at steady state.</p></div><div class="card"><h3>Dynamic outputs</h3><p>Chemistry through time, damage or recovery delay, and a target load. These are not SMB outputs.</p></div></div>
-<p>The SMB is a steady-state model: it says where the system ends up, not when. Soils carry a memory. Decades of acid deposition depleted base cation stores, so even after deposition falls below the critical load, recovery of soil solution chemistry and surface water ANC can lag by years to decades. Conversely, a soil still rich in base cations can absorb exceedance for a time before damage appears. This lag is the <b>delay</b> on both the damage and recovery sides.</p>
+<h2>7. Dynamic models and target loads: illustrative recovery calculator</h2>
+<div class="grid grid3"><div class="card"><h3>Full dynamic-model inputs</h3><p>Deposition history and future scenario, soil and water pools, exchange and weathering processes, nitrogen retention, hydrology and target year.</p></div><div class="card"><h3>Dynamic criterion</h3><p>A chemical target, here illustrated by base saturation, to be reached by a specified year, not only at steady state.</p></div><div class="card"><h3>Dynamic outputs</h3><p>Chemistry through time, damage or recovery delay, and a target load. These are not SMB, SSWC or FAB outputs.</p></div></div>
+<div class="calc" id="dynamic-calculator">
+<h3>Illustrative dynamic recovery and target-load calculator</h3>
+<p><b>Calculation:</b> this is a simplified first-order teaching analogue. Base saturation moves toward an equilibrium value with response time tau. The equilibrium is set by deposition relative to the steady-state critical load and an illustrative sensitivity coefficient. The calculator solves the exponential path for recovery time and for the deposition that reaches the critical base saturation at the selected horizon.</p>
+<span class="eq">BS<sub>eq</sub> = BS<sub>crit</sub> + sensitivity × (1 − deposition / critical load)</span>
+<span class="eq">BS(t) = BS<sub>eq</sub> + (BS<sub>now</sub> − BS<sub>eq</sub>) × exp(−t / tau)</span>
+<div id="dynamicSliders"></div>
+<div class="calc-out" id="dynamicOut" aria-live="polite"></div>
+<p class="note"><b>Dynamic-model disclaimer:</b> this is not VSD, MAGIC or another calibrated dynamic model. It has one pool, one response time and an illustrative equilibrium sensitivity. A real target load requires deposition history, soil pools, cation exchange, weathering, nitrogen processes, hydrology and site calibration.</p>
+</div>
+<p>The SMB acidity model is a steady-state model: it says where the system ends up, not when. Soils carry a memory. Decades of acid deposition depleted base cation stores, so even after deposition falls below the critical load, recovery of soil solution chemistry and surface water ANC can lag by years to decades. Conversely, a soil still rich in base cations can absorb exceedance for a time before damage appears. This lag is the <b>delay</b> on both the damage and recovery sides.</p>
 <p><b>Dynamic models</b> such as MAGIC (Model of Acidification of Groundwater in Catchments), and its nitrogen-extended successors, simulate that time path: cation exchange, weathering, sulphate adsorption, nitrogen retention and saturation, and aluminium chemistry year by year. A <b>target load</b> is then the deposition that achieves a chosen chemical target by a chosen target year. Target loads are usually stricter than critical loads when the target year is near, because the soil must not only stop worsening but actively recover. The gap between the critical load function and the target load function is the price of speed.</p>
 <p class="src">Source: UNECE CLRTAP (2024), Chapter 6 (dynamic modelling of acidification and eutrophication, target loads, and recovery).</p>
 </section>
 
 <section id="exceedance">
 <h2>8. Exceedance, maps, and the AAE</h2>
-<p><b>Exceedance</b> is deposition minus critical load, when positive. For acidity it is not unique, because protection can be regained by cutting sulphur, nitrogen, or both. The manual defines exceedance as the sum of the nitrogen and sulphur reductions along the shortest path back to the critical load function, which gives the piecewise regions used in the calculator above (Regions 0 to 5 in Chapter 7). For nutrient nitrogen it is simply max(0, Ndep − CLnut(N)).</p>
+<p><b>Exceedance is model-specific.</b> For SMB terrestrial acidity it is not unique, because protection can be regained by cutting sulphur, nitrogen, or both; the manual defines it by the shortest path back to the SMB acidity function (Regions 0 to 5 in Chapter 7). For modelled nutrient nitrogen it is max(0, Ndep − modelled CLnut(N)). For empirical nutrient nitrogen, deposition is compared with a habitat range. SSWC present-day exceedance uses Sdep + measured N leaching − CL(A), while FAB exceedance depends on the chosen path back to its lake-catchment acidity function. Critical-level exceedance compares concentration or accumulated dose with its own level.</p>
 <p>An <b>exceedance map</b> shows, for each grid cell, where deposition exceeds the critical loads of the receptors inside it and by how much. To summarize a whole cell or country in one number comparable to deposition, integrated assessment uses the <b>average accumulated exceedance (AAE)</b>: multiply each ecosystem's exceedance by its area, sum over the region (the accumulated exceedance, in eq/yr), then divide by the total ecosystem area to get eq/ha/yr. AAE falls smoothly as emissions fall, which makes it a good objective for cost-optimization in models such as GAINS.</p>
 <p class="src">Source: UNECE CLRTAP (2024), Chapter 7 (exceedance calculations, Sections 7.2 to 7.5, including the AAE definition).</p>
 </section>
@@ -216,7 +281,7 @@ sub,sup{font-size:.72em}
 
 <section id="sources">
 <h2>10. Sources</h2>
-<div class="disclaimer" role="note"><strong>Disclaimer:</strong> This page and its calculator are for education. They do not replace empirical calibration, a region- or site-specific field study, measured soil, deposition and receptor data, or expert review for permitting. The calculator is the steady-state simple mass balance (SMB) only; empirical critical loads, critical levels, dynamic models and surface-water models are separate models and are not combined into it.</div>
+<div class="disclaimer" role="note"><strong>Disclaimer:</strong> This page and its calculator are for education. They do not replace empirical calibration, a region- or site-specific field study, measured soil, deposition and receptor data, or expert review for permitting. Each calculator implements only the model named in its section: SMB terrestrial acidity with a separate modelled nutrient-N criterion, empirical CLnut(N) lookup, critical levels, SSWC, FAB, and a simplified dynamic recovery illustration that is not VSD or MAGIC.</div>
 <p><a href="https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/123_2024_texte_manual_on_methodologies_and_criteria.pdf"><b>Official PDF of the manual (German Environment Agency)</b></a></p>
 <ul>
 <li>Bobbink, R., Loran, C., &amp; Tomassen, H. (Eds.). (2022). <i>Review and revision of empirical critical loads of nitrogen for Europe</i>. German Environment Agency.</li>
@@ -226,7 +291,7 @@ sub,sup{font-size:.72em}
 <p><a class="btn" href="quiz.html">Take the quiz</a></p>
 </section>
 </main>
-<footer>Built as an educational companion to the UNECE CLRTAP Mapping Manual, Update 2024. Calculator defaults are illustrative, not site data.</footer>
+<footer>Built as an educational companion to the UNECE CLRTAP Mapping Manual, Update 2024. Each calculator is labelled by model and criterion. Defaults are illustrative, not site data.</footer>
 
 <script>
 "use strict";
@@ -266,7 +331,64 @@ function compute(s){
   return {CLmaxS,CLminN,CLmaxN,CLnutN,exAcid,exN:Math.max(0,exN),exS:Math.max(0,exS),region,exNut,
           CLnutKg:CLnutN*14/1000, NdepKg:s.Ndep*14/1000, exNutKg:exNut*14/1000};
 }
-if(typeof module!=="undefined"&&module.exports){module.exports={compute,PARAMS};}
+
+function empiricalCalc(dep, low, high){
+  const status = dep < low ? "below" : (dep <= high ? "within" : "above");
+  return {status, aboveLower:Math.max(0,dep-low), aboveUpper:Math.max(0,dep-high), belowLower:Math.max(0,low-dep)};
+}
+function gasLevelCalc(conc, level){
+  return {ratio:conc/level, exceedance:Math.max(0,conc-level), exceeded:conc>level};
+}
+function aot40Calc(concPpb, daylightHours, criticalPpmH){
+  const ppbH=Math.max(0,concPpb-40)*daylightHours;
+  const ppmH=ppbH/1000;
+  return {ppbH, ppmH, exceedance:Math.max(0,ppmH-criticalPpmH), ratio:ppmH/criticalPpmH};
+}
+function podCalc(fst, thresholdY, daylightHours, criticalPod){
+  const pod=Math.max(0,fst-thresholdY)*daylightHours*3600/1000000;
+  return {pod, exceedance:Math.max(0,pod-criticalPod), ratio:pod/criticalPod};
+}
+function sswcCalc(q, bc0, ancLimit, sDep, nLeaching){
+  const clA=10*q*(bc0-ancLimit);
+  const acidInput=sDep+nLeaching;
+  return {clA, acidInput, exceedance:Math.max(0,acidInput-clA), margin:clA-acidInput};
+}
+function fabCalc(x){
+  const valid=x.forest+x.grass<=1.000001 && x.rhoS<1 && x.rhoN<1;
+  const lCrit=10*x.q*(x.bc0-(x.ancLimit??x.anc));
+  const remainder=Math.max(0,1-x.forest-x.grass);
+  const nitrogenTerm=(1-x.rhoN)*(remainder*x.nDep
+    + x.forest*(1-x.fde)*Math.max(0,x.nDep-x.ni-x.nu)
+    + x.grass*(1-x.fde)*Math.max(0,x.nDep-x.ni));
+  const lhs=(1-x.rhoS)*x.sDep+nitrogenTerm;
+  const clMaxS=lCrit/(1-x.rhoS);
+  const cases=[
+    {b:remainder,m:0},
+    {b:1-x.forest-x.grass*x.fde,m:(1-x.fde)*x.grass*x.ni},
+    {b:1-(x.forest+x.grass)*x.fde,m:(1-x.fde)*((x.forest+x.grass)*x.ni+x.forest*x.nu)}
+  ];
+  const clMaxN=Math.min(...cases.filter(c=>c.b>0).map(c=>(lCrit/(1-x.rhoN)+c.m)/c.b));
+  const allowableS=(lCrit-nitrogenTerm)/(1-x.rhoS);
+  return {valid,lCrit,remainder,nitrogenTerm,lhs,margin:lCrit-lhs,clMaxS,clMaxN,
+    allowableS,sExcessAtFixedN:Math.max(0,x.sDep-allowableS)};
+}
+function dynamicCalc(x){
+  const equilibrium=x.criticalBS+x.sensitivity*(1-x.deposition/x.criticalLoad);
+  const atHorizon=equilibrium+(x.currentBS-equilibrium)*Math.exp(-x.horizon/x.tau);
+  let yearsToTarget;
+  if(x.currentBS>=x.criticalBS && equilibrium>=x.criticalBS) yearsToTarget=0;
+  else if(equilibrium>x.criticalBS && x.currentBS<x.criticalBS)
+    yearsToTarget=x.tau*Math.log((equilibrium-x.currentBS)/(equilibrium-x.criticalBS));
+  else if(x.currentBS>=x.criticalBS && equilibrium<x.criticalBS)
+    yearsToTarget=x.tau*Math.log((x.currentBS-equilibrium)/(x.criticalBS-equilibrium));
+  else yearsToTarget=Infinity;
+  const decay=Math.exp(-x.horizon/x.tau);
+  const requiredEquilibrium=(x.criticalBS-x.currentBS*decay)/(1-decay);
+  const targetLoad=x.criticalLoad*(1-(requiredEquilibrium-x.criticalBS)/x.sensitivity);
+  return {equilibrium,atHorizon,yearsToTarget,requiredEquilibrium,targetLoad,
+    targetFeasible:targetLoad>=0};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={compute,PARAMS,empiricalCalc,gasLevelCalc,aot40Calc,podCalc,sswcCalc,fabCalc,dynamicCalc};}
 
 const fmt=n=>Math.round(n).toLocaleString("en-CA");
 const fmt1=n=>n.toFixed(1);
@@ -282,18 +404,18 @@ function buildSliders(){
   }
 }
 const OUTS=[
- {id:"CLmaxS",k:"CLmax(S)",u:"eq/ha/yr",get:r=>fmt(r.CLmaxS),cls:r=>r.CLmaxS<0?"bad":"",
-  d:(s,r)=>`Maximum sulphur deposition the soil can neutralize when nitrogen deposition is at or below CLmin(N). Computed as BCdep (${fmt(s.BCdep)}) minus Cldep (${fmt(s.Cldep)}) plus BCw (${fmt(s.BCw)}) minus BCu (${fmt(s.BCu)}) minus ANCle,crit (${fmt(s.ANClecrit)}), giving ${fmt(r.CLmaxS)} eq/ha/yr. Weathering is the swing term: every extra equivalent of BCw is an extra equivalent of CLmax(S).`},
- {id:"CLminN",k:"CLmin(N)",u:"eq/ha/yr",get:r=>fmt(r.CLminN),cls:()=>"", 
-  d:(s,r)=>`Nitrogen deposition that is fully retained by immobilization Ni (${fmt(s.Ni)}) plus net uptake Nu (${fmt(s.Nu)}), giving ${fmt(r.CLminN)} eq/ha/yr (${fmt1(r.CLminN*14/1000)} kg N/ha/yr). Below this, nitrogen does not acidify and the full CLmax(S) is available.`},
- {id:"CLmaxN",k:"CLmax(N)",u:"eq/ha/yr",get:r=>fmt(r.CLmaxN),cls:()=>"", 
-  d:(s,r)=>`Nitrogen deposition that exactly acidifies to the criterion when sulphur deposition is zero: CLmin(N) (${fmt(r.CLminN)}) plus CLmax(S) (${fmt(r.CLmaxS)}) divided by (1 minus fde) with fde = ${s.fde}, giving ${fmt(r.CLmaxN)} eq/ha/yr (${fmt1(r.CLmaxN*14/1000)} kg N/ha/yr). Higher denitrification stretches this point to the right.`},
- {id:"CLnutN",k:"CLnut(N)",u:"eq/ha/yr",get:r=>fmt(r.CLnutN),cls:()=>"", 
-  d:(s,r)=>`Eutrophication limit for nutrient nitrogen: Ni plus Nu (${fmt(r.CLminN)}) plus acceptable leaching Nle,acc (${fmt(s.Nleacc)}) divided by (1 minus fde), giving ${fmt(r.CLnutN)} eq/ha/yr, which is ${fmt1(r.CLnutKg)} kg N/ha/yr. Compare this with the empirical ranges in Section 3.`},
- {id:"exAcid",k:"Acidity exceedance",u:"eq/ha/yr",get:r=>fmt(r.exAcid),cls:r=>r.exAcid>0?"bad":"good",
-  d:(s,r)=>r.exAcid>0?`The deposition point (N ${fmt(s.Ndep)}, S ${fmt(s.Sdep)}) sits above the critical load function in Region ${r.region} of the manual. The shortest path back needs a nitrogen cut of ${fmt(r.exN)} and a sulphur cut of ${fmt(r.exS)} eq/ha/yr, totalling ${fmt(r.exAcid)} eq/ha/yr. Other combinations along the function also restore protection; exceedance is defined by the shortest path.`:`The deposition point (N ${fmt(s.Ndep)}, S ${fmt(s.Sdep)}) is on or below the critical load function (Region 0), so acidity exceedance is zero at steady state. Dynamic recovery may still lag, as Section 7 explains.`},
- {id:"exNut",k:"Nutrient N exceedance",u:"eq/ha/yr",get:r=>fmt(r.exNut),cls:r=>r.exNut>0?"bad":"good",
-  d:(s,r)=>r.exNut>0?`Nitrogen deposition ${fmt(s.Ndep)} eq/ha/yr (${fmt1(r.NdepKg)} kg N/ha/yr) exceeds CLnut(N) ${fmt(r.CLnutN)} eq/ha/yr (${fmt1(r.CLnutKg)} kg N/ha/yr) by ${fmt(r.exNut)} eq/ha/yr, or ${fmt1(r.exNutKg)} kg N/ha/yr. Eutrophication risk remains even if acidity is fixed by cutting sulphur alone.`:`Nitrogen deposition ${fmt(s.Ndep)} eq/ha/yr (${fmt1(r.NdepKg)} kg N/ha/yr) is at or below CLnut(N) ${fmt(r.CLnutN)} eq/ha/yr (${fmt1(r.CLnutKg)} kg N/ha/yr), so nutrient nitrogen exceedance is zero.`}
+ {id:"CLmaxS",k:"Acidity: CLmax(S)",u:"eq/ha/yr",get:r=>fmt(r.CLmaxS),cls:r=>r.CLmaxS<0?"bad":"",
+  d:(s,r)=>`SMB terrestrial acidity result. Maximum sulphur deposition the soil can meet the acidity criterion with when nitrogen deposition is at or below CLmin(N). Computed as BCdep (${fmt(s.BCdep)}) minus Cldep (${fmt(s.Cldep)}) plus BCw (${fmt(s.BCw)}) minus BCu (${fmt(s.BCu)}) minus ANCle,crit (${fmt(s.ANClecrit)}), giving ${fmt(r.CLmaxS)} eq/ha/yr. Weathering is the swing term: every extra equivalent of BCw is an extra equivalent of CLmax(S).`},
+ {id:"CLminN",k:"Acidity function: CLmin(N)",u:"eq/ha/yr",get:r=>fmt(r.CLminN),cls:()=>"", 
+  d:(s,r)=>`SMB acidity-function anchor. Nitrogen deposition that is fully retained by immobilization Ni (${fmt(s.Ni)}) plus net uptake Nu (${fmt(s.Nu)}), giving ${fmt(r.CLminN)} eq/ha/yr (${fmt1(r.CLminN*14/1000)} kg N/ha/yr). Below this, nitrogen does not acidify and the full CLmax(S) is available.`},
+ {id:"CLmaxN",k:"Acidity: CLmax(N)",u:"eq/ha/yr",get:r=>fmt(r.CLmaxN),cls:()=>"", 
+  d:(s,r)=>`SMB terrestrial acidity result. Nitrogen deposition that exactly meets the acidity criterion when sulphur deposition is zero: CLmin(N) (${fmt(r.CLminN)}) plus CLmax(S) (${fmt(r.CLmaxS)}) divided by (1 minus fde) with fde = ${s.fde}, giving ${fmt(r.CLmaxN)} eq/ha/yr (${fmt1(r.CLmaxN*14/1000)} kg N/ha/yr). Higher denitrification stretches this point to the right.`},
+ {id:"CLnutN",k:"Nutrient criterion: modelled CLnut(N)",u:"eq/ha/yr",get:r=>fmt(r.CLnutN),cls:()=>"", 
+  d:(s,r)=>`Separate modelled nutrient nitrogen criterion, not the acidity function and not the empirical lookup: Ni plus Nu (${fmt(r.CLminN)}) plus acceptable leaching Nle,acc (${fmt(s.Nleacc)}) divided by (1 minus fde), giving ${fmt(r.CLnutN)} eq/ha/yr, which is ${fmt1(r.CLnutKg)} kg N/ha/yr. Compare it with, but do not confuse it with, the empirical CLnut(N) lookup in Section 3.`},
+ {id:"exAcid",k:"SMB acidity exceedance",u:"eq/ha/yr",get:r=>fmt(r.exAcid),cls:r=>r.exAcid>0?"bad":"good",
+  d:(s,r)=>r.exAcid>0?`The deposition point (N ${fmt(s.Ndep)}, S ${fmt(s.Sdep)}) sits above the SMB acidity critical load function in Region ${r.region} of the manual. The shortest path back needs a nitrogen cut of ${fmt(r.exN)} and a sulphur cut of ${fmt(r.exS)} eq/ha/yr, totalling ${fmt(r.exAcid)} eq/ha/yr. Other combinations along the function also restore protection; exceedance is defined by the shortest path.`:`The deposition point (N ${fmt(s.Ndep)}, S ${fmt(s.Sdep)}) is on or below the SMB acidity critical load function (Region 0), so SMB acidity exceedance is zero at steady state. Dynamic recovery may still lag, as Section 7 explains.`},
+ {id:"exNut",k:"Modelled nutrient N exceedance",u:"eq/ha/yr",get:r=>fmt(r.exNut),cls:r=>r.exNut>0?"bad":"good",
+  d:(s,r)=>r.exNut>0?`Nitrogen deposition ${fmt(s.Ndep)} eq/ha/yr (${fmt1(r.NdepKg)} kg N/ha/yr) exceeds modelled CLnut(N) ${fmt(r.CLnutN)} eq/ha/yr (${fmt1(r.CLnutKg)} kg N/ha/yr) by ${fmt(r.exNut)} eq/ha/yr, or ${fmt1(r.exNutKg)} kg N/ha/yr. Eutrophication risk remains even if acidity is fixed by cutting sulphur alone.`:`Nitrogen deposition ${fmt(s.Ndep)} eq/ha/yr (${fmt1(r.NdepKg)} kg N/ha/yr) is at or below modelled CLnut(N) ${fmt(r.CLnutN)} eq/ha/yr (${fmt1(r.CLnutKg)} kg N/ha/yr), so nutrient nitrogen exceedance is zero.`}
 ];
 let selected=null;
 function buildOuts(){
@@ -330,7 +452,7 @@ function drawChart(r){
   // CLnut vertical
   ctx.beginPath();ctx.setLineDash([7,6]);ctx.strokeStyle="#e3b341";ctx.lineWidth=2;
   ctx.moveTo(X(r.CLnutN),T);ctx.lineTo(X(r.CLnutN),H-B);ctx.stroke();ctx.setLineDash([]);
-  ctx.fillStyle="#e3b341";ctx.textAlign="left";ctx.fillText("CLnut(N)",X(r.CLnutN)+6,T+16);
+  ctx.fillStyle="#e3b341";ctx.textAlign="left";ctx.fillText("Modelled CLnut(N)",X(r.CLnutN)+6,T+16);
   // CLF
   ctx.beginPath();ctx.strokeStyle="#5fd08a";ctx.lineWidth=3;
   ctx.moveTo(X(0),Y(y1));ctx.lineTo(X(r.CLminN),Y(y1));ctx.lineTo(X(r.CLmaxN),Y(0));ctx.stroke();
@@ -361,13 +483,190 @@ function render(){
   if(selected){const o=OUTS.find(x=>x.id===selected);
     document.getElementById("detail").textContent=o.d(state,r);}
   const v=document.getElementById("verdict");
-  const acid=r.exAcid>0?`Acidity exceeded by ${fmt(r.exAcid)} eq/ha/yr (Region ${r.region}).`:"Acidity not exceeded.";
-  const nut=r.exNut>0?`Nutrient nitrogen exceeded by ${fmt(r.exNut)} eq/ha/yr (${fmt1(r.exNutKg)} kg N/ha/yr).`:"Nutrient nitrogen not exceeded.";
+  const acid=r.exAcid>0?`SMB acidity exceeded by ${fmt(r.exAcid)} eq/ha/yr (Region ${r.region}).`:"SMB acidity not exceeded.";
+  const nut=r.exNut>0?`Separate modelled nutrient-N criterion exceeded by ${fmt(r.exNut)} eq/ha/yr (${fmt1(r.exNutKg)} kg N/ha/yr).`:"Separate modelled nutrient-N criterion not exceeded.";
   v.innerHTML=`<b>Verdict for Ndep ${fmt(state.Ndep)} eq/ha/yr (${fmt1(r.NdepKg)} kg N/ha/yr) and Sdep ${fmt(state.Sdep)} eq/ha/yr:</b> ${acid} ${nut}`;
   drawChart(r);
 }
+
+const EMPIRICAL_ECOSYSTEMS=[
+ {name:"Alpine and sub-Arctic clear-water lakes (C1.1)",low:2,high:4,reliability:"reliable",effect:"increased algal productivity and a shift in phytoplankton nutrient limitation from N to P"},
+ {name:"Boreal clear-water lakes (C1.1)",low:3,high:6,reliability:"reliable",effect:"increased algal productivity and a shift in phytoplankton nutrient limitation from N to P"},
+ {name:"Raised and blanket bogs (Q1)",low:5,high:10,reliability:"reliable",effect:"increase in vascular plants, decrease in bryophytes, and increased N in peat and peat water"},
+ {name:"Rich fens (Q41 to Q44)",low:15,high:25,reliability:"quite reliable",effect:"increase in tall vascular plants and decrease in bryophytes"},
+ {name:"Coastal dune grasslands, grey dunes (N15)",low:5,high:15,reliability:"reliable",effect:"increased graminoids, loss of oligotrophic species including lichens, increased tissue N and N leaching"},
+ {name:"Tundra (S1)",low:3,high:5,reliability:"quite reliable",effect:"changes in biomass and bryophyte composition, and decreased lichen species richness"},
+ {name:"Dry heaths (S42)",low:5,high:15,reliability:"reliable",effect:"transition from heather to grass dominance, decline in lichens and increased N leaching"},
+ {name:"Broadleaved deciduous forest (T1)",low:10,high:15,reliability:"reliable",effect:"changes in soil processes, nutrient imbalance, and altered mycorrhiza and ground vegetation"},
+ {name:"Coniferous forests (T3)",low:3,high:15,reliability:"reliable",effect:"changes in soil processes, nutrient imbalance, altered mycorrhiza and ground vegetation"},
+ {name:"Dark taiga (T3F)",low:3,high:5,reliability:"reliable",effect:"changes in epiphytic lichen and ground-layer bryophyte communities and decline in N fixation"},
+ {name:"Pinus sylvestris light taiga (T3G)",low:2,high:5,reliability:"quite reliable",effect:"changes in epiphytic lichen and ground-layer bryophyte communities and decline in N fixation"}
+];
+const GAS_LEVELS=[
+ {name:"SO2, lichens and bryophytes, annual mean",level:10},
+ {name:"SO2, forests and semi-natural vegetation, annual and winter mean",level:20},
+ {name:"SO2, agricultural crops, annual and winter mean",level:30},
+ {name:"NOx as NO2, all vegetation, annual mean",level:30},
+ {name:"NOx as NO2, all vegetation, 24-hour mean",level:75},
+ {name:"NH3, lichens and bryophytes, annual mean",level:1},
+ {name:"NH3, vascular plants, annual mean",level:3}
+];
+const AOT_LEVELS=[
+ {name:"Agricultural crops, 3-month accumulation",level:3},
+ {name:"Horticultural crops, 3-month accumulation",level:8},
+ {name:"Forest trees, growing season",level:5},
+ {name:"Semi-natural vegetation dominated by annuals, 3 months",level:3},
+ {name:"Semi-natural vegetation dominated by perennials, 6 months",level:5}
+];
+function addMiniSlider(containerId,state,id,label,min,max,step,value,unit,help,digits,onInput){
+  state[id]=value;
+  const wrap=document.createElement("div");wrap.className="slider";
+  wrap.innerHTML=`<label for="mini_${containerId}_${id}"><span>${label}</span><b id="mini_v_${containerId}_${id}"></b></label>
+    <input type="range" id="mini_${containerId}_${id}" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label}">
+    <small>${help}</small>`;
+  document.getElementById(containerId).appendChild(wrap);
+  const show=()=>{document.getElementById(`mini_v_${containerId}_${id}`).textContent=
+    `${Number(state[id]).toFixed(digits)} ${unit}`;};
+  wrap.querySelector("input").addEventListener("input",e=>{
+    state[id]=parseFloat(e.target.value);show();onInput();
+  });
+  show();
+}
+function fillSelect(id,items,labelFn){
+  const select=document.getElementById(id);
+  items.forEach((item,index)=>{
+    const option=document.createElement("option");option.value=index;option.textContent=labelFn(item);
+    select.appendChild(option);
+  });
+  return select;
+}
+function initCalculators(){
+  const empState={};
+  const empSelect=fillSelect("empEco",EMPIRICAL_ECOSYSTEMS,x=>`${x.name}: ${x.low} to ${x.high} kg N/ha/yr`);
+  empSelect.value="9";
+  function renderEmpirical(){
+    const eco=EMPIRICAL_ECOSYSTEMS[Number(empSelect.value)];
+    const r=empiricalCalc(empState.dep,eco.low,eco.high);
+    let verdict,cls;
+    if(r.status==="below"){verdict=`Below the empirical range by ${fmt1(r.belowLower)} kg N/ha/yr.`;cls="good-text";}
+    else if(r.status==="within"){verdict=`Within the empirical range: ${fmt1(r.aboveLower)} kg N/ha/yr above the lower end, but not above the upper end. Harmful change may begin in this interval.`;cls="warn-text";}
+    else {verdict=`Above the full empirical range by ${fmt1(r.aboveUpper)} kg N/ha/yr (${fmt1(r.aboveLower)} above the lower end).`;cls="bad-text";}
+    document.getElementById("empOut").innerHTML=
+      `<p class="big ${cls}">${verdict}</p>
+       <p><b>Empirical lookup:</b> ${eco.name}, CLnut(N) ${eco.low} to ${eco.high} kg N/ha/yr, reliability: ${eco.reliability}.</p>
+       <p><b>Effect associated with exceedance:</b> ${eco.effect}.</p>
+       <p>Deposition entered: ${fmt1(empState.dep)} kg N/ha/yr. This result is an empirical habitat lookup, not SMB modelled CLnut(N).</p>`;
+  }
+  addMiniSlider("empSliders",empState,"dep","Nitrogen deposition",0,40,.5,8,"kg N/ha/yr","Total wet plus dry nitrogen deposition for comparison with the empirical range.",1,renderEmpirical);
+  empSelect.addEventListener("change",renderEmpirical);renderEmpirical();
+
+  const gasState={};
+  const gasSelect=fillSelect("gasLevel",GAS_LEVELS,x=>`${x.name}: ${x.level} µg/m³`);
+  gasSelect.value="5";
+  function renderGas(){
+    const item=GAS_LEVELS[Number(gasSelect.value)];
+    const r=gasLevelCalc(gasState.conc,item.level);
+    document.getElementById("gasOut").innerHTML=
+      `<p class="big ${r.exceeded?"bad-text":"good-text"}">${r.exceeded?`Critical level exceeded by ${fmt1(r.exceedance)} µg/m³.`:"Critical level not exceeded."}</p>
+       <p><b>Lookup:</b> ${item.name}; critical level ${item.level} µg/m³.</p>
+       <p><b>Comparison:</b> entered concentration ${fmt1(gasState.conc)} µg/m³ is ${fmt1(r.ratio*100)}% of the critical level. The concentration must use the same averaging period as the selected level.</p>`;
+  }
+  addMiniSlider("gasSliders",gasState,"conc","Air concentration, matching averaging period",0,100,.5,2,"µg/m³","Use an annual, winter or 24-hour mean only where it matches the selected critical level.",1,renderGas);
+  gasSelect.addEventListener("change",renderGas);renderGas();
+
+  const ozoneState={};
+  const aotSelect=fillSelect("aotLevel",AOT_LEVELS,x=>`${x.name}: ${x.level} ppm·h`);
+  aotSelect.value="2";
+  function renderOzone(){
+    const item=AOT_LEVELS[Number(aotSelect.value)];
+    const a=aot40Calc(ozoneState.ozone,ozoneState.aotHours,item.level);
+    const p=podCalc(ozoneState.fst,ozoneState.y,ozoneState.podHours,ozoneState.podCrit);
+    document.getElementById("ozoneOut").innerHTML=
+      `<p class="big ${a.exceedance>0?"bad-text":"good-text"}">Simplified AOT40: ${fmt1(a.ppmH)} ppm·h (${fmt(a.ppbH)} ppb·h), ${a.exceedance>0?`${fmt1(a.exceedance)} ppm·h above`:"not above"} the ${item.level} ppm·h criterion.</p>
+       <p>Constant ozone ${fmt1(ozoneState.ozone)} ppb for ${fmt(ozoneState.aotHours)} daylight hours. A real AOT40 sums each hourly value above 40 ppb.</p>
+       <p class="big ${p.exceedance>0?"bad-text":"good-text"}">Simplified POD${fmt1(ozoneState.y)}: ${fmt1(p.pod)} mmol/m², ${p.exceedance>0?`${fmt1(p.exceedance)} mmol/m² above`:"not above"} your ${fmt1(ozoneState.podCrit)} mmol/m² criterion.</p>
+       <p>Constant stomatal flux ${fmt1(ozoneState.fst)} nmol/m²/s for ${fmt(ozoneState.podHours)} daylight hours. A real POD calculation models hourly Fst with DO3SE and uses a species or vegetation criterion.</p>`;
+  }
+  addMiniSlider("ozoneSliders",ozoneState,"ozone","Constant hourly ozone concentration",0,120,1,50,"ppb","Teaching simplification for AOT40. Only the amount above 40 ppb accumulates.",0,renderOzone);
+  addMiniSlider("ozoneSliders",ozoneState,"aotHours","AOT40 daylight accumulation hours",0,3000,50,800,"hours","Hours in the receptor accumulation period, not all hours in a year.",0,renderOzone);
+  addMiniSlider("ozoneSliders",ozoneState,"fst","Constant stomatal ozone flux, Fst",0,20,.5,5,"nmol/m²/s","Teaching simplification. DO3SE would vary Fst hourly with environment and phenology.",1,renderOzone);
+  addMiniSlider("ozoneSliders",ozoneState,"y","POD flux threshold, Y",0,10,.5,1,"nmol/m²/s","Only stomatal flux above Y accumulates in PODy.",1,renderOzone);
+  addMiniSlider("ozoneSliders",ozoneState,"podHours","POD daylight accumulation hours",0,3000,50,800,"hours","Species or vegetation accumulation period for the simplified POD.",0,renderOzone);
+  addMiniSlider("ozoneSliders",ozoneState,"podCrit","POD critical level criterion",0,30,.5,5,"mmol/m²","Enter the species or vegetation POD criterion for the assessment. The default is illustrative.",1,renderOzone);
+  aotSelect.addEventListener("change",renderOzone);renderOzone();
+
+  const sswcState={};
+  function renderSswc(){
+    const r=sswcCalc(sswcState.q,sswcState.bc0,sswcState.anc,sswcState.sDep,sswcState.nLe);
+    document.getElementById("sswcOut").innerHTML=
+      `<p class="big ${r.exceedance>0?"bad-text":"good-text"}">SSWC CL(A): ${fmt(r.clA)} eq/ha/yr. Present-day acidity input ${fmt(r.acidInput)} eq/ha/yr; ${r.exceedance>0?`exceedance ${fmt(r.exceedance)} eq/ha/yr.`:`margin ${fmt(r.margin)} eq/ha/yr.`}</p>
+       <p>Calculation: 10 × ${fmt1(sswcState.q)} × (${fmt(sswcState.bc0)} − ${fmt(sswcState.anc)}) = ${fmt(r.clA)} eq/ha/yr. Present-day input is Sdep ${fmt(sswcState.sDep)} + measured N leaching ${fmt(sswcState.nLe)}.</p>
+       <p>This is a surface-water acidity result. It is not the SMB terrestrial acidity function and it does not forecast nitrogen retention under changed N deposition.</p>`;
+  }
+  addMiniSlider("sswcSliders",sswcState,"q","Runoff, Q",.1,3,.05,1,"m/yr","Annual runoff leaving the catchment at the lake or stream outlet.",2,renderSswc);
+  addMiniSlider("sswcSliders",sswcState,"bc0","Pre-acidification base cations, [BC*]0",0,500,5,100,"µeq/L","Sea-salt corrected concentration reconstructed for pre-acidification conditions.",0,renderSswc);
+  addMiniSlider("sswcSliders",sswcState,"anc","ANC limit, [ANC]limit",0,100,5,20,"µeq/L","Minimum ANC chosen to protect the selected fish or invertebrate community.",0,renderSswc);
+  addMiniSlider("sswcSliders",sswcState,"sDep","Sulphur deposition, Sdep",0,2000,10,400,"eq/ha/yr","Present-day sulphur deposition for the SSWC exceedance comparison.",0,renderSswc);
+  addMiniSlider("sswcSliders",sswcState,"nLe","Measured nitrogen leaching, Nle",0,2000,10,100,"eq/ha/yr","Nitrate plus ammonium leaching in runoff, used for present-day SSWC exceedance.",0,renderSswc);
+  renderSswc();
+
+  const fabState={};
+  function renderFab(){
+    const r=fabCalc(fabState);
+    if(!r.valid){
+      document.getElementById("fabOut").innerHTML=
+        `<p class="big bad-text">Invalid land-cover fractions: forest plus grass/heath is ${fmt1((fabState.forest+fabState.grass)*100)}% of the catchment.</p>
+         <p>Reduce one fraction so their sum is no more than 100%. The remainder is lake plus bare rock.</p>`;
+      return;
+    }
+    document.getElementById("fabOut").innerHTML=
+      `<p class="big ${r.margin<0?"bad-text":"good-text"}">FAB acidity balance: ${fmt(r.lhs)} eq/ha/yr against Lcrit ${fmt(r.lCrit)} eq/ha/yr; ${r.margin<0?`balance exceeded by ${fmt(-r.margin)} eq/ha/yr.`:`margin ${fmt(r.margin)} eq/ha/yr.`}</p>
+       <p><b>FAB outputs:</b> CLmax(S) ${fmt(r.clMaxS)} eq/ha/yr at zero N deposition; CLmax(N) ${fmt(r.clMaxN)} eq/ha/yr at zero S deposition; allowable S at the entered N deposition ${fmt(r.allowableS)} eq/ha/yr.</p>
+       <p>At fixed N deposition, sulphur must fall by ${fmt(r.sExcessAtFixedN)} eq/ha/yr to reach the FAB function. Other S and N combinations on the function also protect the ANC limit, so FAB exceedance is path dependent.</p>
+       <p>Catchment fractions: forest ${fmt1(fabState.forest*100)}%, grass/heath ${fmt1(fabState.grass*100)}%, lake plus bare rock ${fmt1(r.remainder*100)}%.</p>`;
+  }
+  addMiniSlider("fabSliders",fabState,"q","Runoff, Q",.1,3,.05,1,"m/yr","Annual runoff used to convert the ANC concentration criterion to Lcrit.",2,renderFab);
+  addMiniSlider("fabSliders",fabState,"bc0","Pre-acidification base cations, [BC*]0",0,500,5,100,"µeq/L","Sea-salt corrected pre-acidification base cation concentration.",0,renderFab);
+  addMiniSlider("fabSliders",fabState,"anc","ANC limit, [ANC]limit",0,100,5,20,"µeq/L","Minimum ANC chosen to protect selected aquatic biota.",0,renderFab);
+  addMiniSlider("fabSliders",fabState,"forest","Forest fraction, f",0,.95,.05,.6,"fraction","Forested area divided by total lake plus terrestrial catchment area.",2,renderFab);
+  addMiniSlider("fabSliders",fabState,"grass","Grass/heath fraction, g",0,.95,.05,.2,"fraction","Grass or heath area divided by total catchment area.",2,renderFab);
+  addMiniSlider("fabSliders",fabState,"ni","Nitrogen immobilization, Ni",0,1000,10,100,"eq/ha/yr","Long-term net N immobilization on forest and grass/heath land.",0,renderFab);
+  addMiniSlider("fabSliders",fabState,"nu","Net nitrogen uptake, Nu",0,1000,10,200,"eq/ha/yr","Net N removal by forest harvest uptake in the FAB derivation.",0,renderFab);
+  addMiniSlider("fabSliders",fabState,"fde","Denitrification fraction, fde",0,.9,.05,.3,"fraction","Fraction of available N denitrified on forest and grass/heath land.",2,renderFab);
+  addMiniSlider("fabSliders",fabState,"rhoS","In-lake sulphur retention, rhoS",0,.9,.05,.1,"fraction","Fraction of sulphur entering the lake retained within it.",2,renderFab);
+  addMiniSlider("fabSliders",fabState,"rhoN","In-lake nitrogen retention, rhoN",0,.9,.05,.3,"fraction","Fraction of nitrogen entering the lake retained within it.",2,renderFab);
+  addMiniSlider("fabSliders",fabState,"sDep","Sulphur deposition, Sdep",0,3000,10,400,"eq/ha/yr","Scenario sulphur deposition over the whole catchment.",0,renderFab);
+  addMiniSlider("fabSliders",fabState,"nDep","Nitrogen deposition, Ndep",0,3000,10,700,"eq/ha/yr","Scenario nitrogen deposition over the whole catchment.",0,renderFab);
+  renderFab();
+
+  const dynState={};
+  function renderDynamic(){
+    const r=dynamicCalc(dynState);
+    let timing;
+    if(r.yearsToTarget===0) timing="The illustrative state starts at or above the target and its equilibrium also meets the target.";
+    else if(!Number.isFinite(r.yearsToTarget)) timing="The target is never reached at this deposition because the equilibrium state remains on the wrong side of the criterion.";
+    else if(dynState.currentBS<dynState.criticalBS) timing=`Recovery to the target takes about ${fmt1(r.yearsToTarget)} years at this deposition.`;
+    else timing=`The state falls to the target in about ${fmt1(r.yearsToTarget)} years at this deposition.`;
+    const target=r.targetFeasible
+      ? `Illustrative target load for ${fmt(dynState.horizon)} years: ${fmt(r.targetLoad)} eq/ha/yr.`
+      : `No non-negative deposition reaches the target within ${fmt(dynState.horizon)} years in this illustration; even zero deposition is too slow.`;
+    document.getElementById("dynamicOut").innerHTML=
+      `<p class="big ${r.atHorizon>=dynState.criticalBS?"good-text":"bad-text"}">Base saturation after ${fmt(dynState.horizon)} years: ${fmt1(r.atHorizon)}%, against a ${fmt1(dynState.criticalBS)}% target.</p>
+       <p>Equilibrium base saturation at deposition ${fmt(dynState.deposition)} eq/ha/yr is ${fmt1(r.equilibrium)}%. ${timing}</p>
+       <p><b>${target}</b> The steady-state critical load entered is ${fmt(dynState.criticalLoad)} eq/ha/yr. A finite-horizon target load can differ because the soil pool carries memory.</p>
+       <p>This is a first-order teaching analogue, not VSD or MAGIC and not a calibrated site forecast.</p>`;
+  }
+  addMiniSlider("dynamicSliders",dynState,"currentBS","Current base saturation",0,80,1,10,"%","Illustrative current soil chemical state.",0,renderDynamic);
+  addMiniSlider("dynamicSliders",dynState,"criticalBS","Critical base saturation target",1,80,1,20,"%","Chemical criterion to reach by the selected horizon.",0,renderDynamic);
+  addMiniSlider("dynamicSliders",dynState,"criticalLoad","Steady-state critical load",100,3000,10,600,"eq/ha/yr","Long-term load at which equilibrium equals the critical state in this illustration.",0,renderDynamic);
+  addMiniSlider("dynamicSliders",dynState,"deposition","Deposition scenario",0,3000,10,300,"eq/ha/yr","Constant future acidifying deposition in the simplified scenario.",0,renderDynamic);
+  addMiniSlider("dynamicSliders",dynState,"tau","Response time, tau",1,100,1,20,"years","Time constant for movement toward equilibrium. Larger tau means slower damage or recovery.",0,renderDynamic);
+  addMiniSlider("dynamicSliders",dynState,"horizon","Target horizon",1,100,1,30,"years","Years allowed to reach the chemical target.",0,renderDynamic);
+  addMiniSlider("dynamicSliders",dynState,"sensitivity","Equilibrium sensitivity coefficient",1,60,1,20,"percentage points","Illustrative change in equilibrium base saturation when deposition changes by one critical load. This is not a manual parameter.",0,renderDynamic);
+  renderDynamic();
+}
 if(typeof document!=="undefined"){
-buildSliders();buildOuts();render();
+buildSliders();buildOuts();render();initCalculators();
 document.getElementById("chart").addEventListener("pointerdown",e=>{
   const c=e.currentTarget,rect=c.getBoundingClientRect(),sc=c._scale;if(!sc)return;
   const px=(e.clientX-rect.left)*c.width/rect.width, py=(e.clientY-rect.top)*c.height/rect.height;
