@@ -15,7 +15,7 @@ An interactive, single-page guide to critical loads and critical levels for air 
 - Critical levels table for SO2, NOx, and NH3, plus ozone AOT40 vs. stomatal flux (POD)
 - Dynamic models, target loads, and recovery delay (MAGIC)
 - Exceedance maps and the average accumulated exceedance (AAE)
-- Uncertainty, and a generic Canadian permitting context (Athabasca, Kitimat) with no invented site numbers
+- Uncertainty
 - A 10-question quiz companion at `quiz.html`, with explanations and sources
 
 Calculator defaults are an illustrative worked example, not measurements from any real site.
