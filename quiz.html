@@ -30,7 +30,7 @@ a{color:var(--acc2)}footer{color:var(--mut);font-size:.9rem}
 <p id="score" aria-live="polite">Score: 0 of 10 answered</p>
 </header>
 <main id="quiz"></main>
-<footer>Sources are given with each explanation. Full reference: UNECE Convention on Long-range Transboundary Air Pollution. (2024). <i>Manual on methodologies and criteria for modelling and mapping critical loads and levels and air pollution effects, risks, and trends</i> (Update 2024; Texte 123/2024). German Environment Agency.</footer>
+<footer>Disclaimer: illustrative teaching material. It does not replace empirical calibration or a region- or site-specific field study. Sources are given with each explanation. Full reference: UNECE Convention on Long-range Transboundary Air Pollution. (2024). <i>Manual on methodologies and criteria for modelling and mapping critical loads and levels and air pollution effects, risks, and trends</i> (Update 2024; Texte 123/2024). German Environment Agency.</footer>
 <script>
 "use strict";
 const QS=[
@@ -40,7 +40,7 @@ const QS=[
        "A load is legally binding and a level is advisory",
        "A load is measured in µg/m3 and a level in eq/ha/yr"],a:0,
  why:"A critical load is a flux, such as eq/ha/yr of acidifying deposition. A critical level is what the receptor experiences in air, such as µg/m3 of SO2 or a stomatal ozone flux. Source: UNECE CLRTAP (2024), Chapters 1 to 3."},
-{q:"In the simple mass balance, CLmax(S) equals which expression?",
+{q:"In the SMB terrestrial acidity calculation, CLmax(S) equals which expression?",
  opts:["BCw minus BCu plus Ni plus Nu",
        "BCdep minus Cldep plus BCw minus BCu minus ANCle,crit",
        "Ni plus Nu plus Nle,acc divided by (1 minus fde)",
@@ -52,12 +52,15 @@ const QS=[
        "It is negative only in winter; it has no annual effect",
        "It is negative because weathering is negative; it doubles CLmax(S)"],a:0,
  why:"At the chemical criterion, for example a critical Bc/Al ratio, the soil solution leaches acidity, so critical ANC leaching is negative. In CLmax(S) = BCdep − Cldep + BCw − BCu − ANCle,crit, subtracting a negative term adds to the tolerable sulphur load. Source: UNECE CLRTAP (2024), Chapter 5, Section 5.3.2."},
-{q:"A soil has Ni = 100, Nu = 200, Nle,acc = 200 eq/ha/yr and fde = 0.3. What is CLnut(N)?",
+{q:"A soil has Ni = 100, Nu = 200, Nle,acc = 200 eq/ha/yr and fde = 0.3. What is modelled CLnut(N), the separate nutrient criterion?",
  opts:["300 eq/ha/yr","500 eq/ha/yr","586 eq/ha/yr","1,157 eq/ha/yr"],a:2,
- why:"CLnut(N) = Ni + Nu + Nle,acc/(1 − fde) = 300 + 200/0.7 = 586 eq/ha/yr, which is 8.2 kg N/ha/yr. The 1,157 figure is CLmax(N) for the app defaults, the acidity limit at zero sulphur deposition. Source: UNECE CLRTAP (2024), Chapter 5, Section 5.3.2."},
-{q:"How many kg of nitrogen are in 1,000 equivalents of nitrogen deposition?",
- opts:["1.4 kg","14 kg","28 kg","46 kg"],a:1,
- why:"One mole of nitrogen atoms weighs 14 g and counts as one equivalent here, so 1,000 eq equals 14 kg N. That is why 586 eq/ha/yr converts to 8.2 kg N/ha/yr. Source: UNECE CLRTAP (2024), Chapter 5."},
+ why:"CLnut(N) = Ni + Nu + Nle,acc/(1 − fde) = 300 + 200/0.7 = 586 eq/ha/yr, which is 8.2 kg N/ha/yr. The 1,157 figure is CLmax(N) for the app defaults, the SMB acidity limit at zero sulphur deposition. Modelled CLnut(N) is also distinct from the empirical habitat lookup. Source: UNECE CLRTAP (2024), Chapter 5, Section 5.3.2."},
+{q:"The app calculator implements which model, and what does it not replace?",
+ opts:["All five approaches combined into one model; it replaces field calibration",
+       "The steady-state simple mass balance only; it does not replace empirical calibration or a region- or site-specific field study",
+       "The dynamic MAGIC model; it does not replace deposition monitoring",
+       "The surface-water FAB model; it does not replace water chemistry sampling"],a:1,
+ why:"SMB, empirical nutrient nitrogen, critical levels, surface-water SSWC and FAB, and dynamic models are separate models with separate inputs, criteria, and outputs, not one combined model. The calculator is SMB only, an illustrative teaching model that does not replace empirical calibration, a region- or site-specific field study, measured data, or expert review for permitting. Source: UNECE CLRTAP (2024), Chapters 3, 5 and 6."},
 {q:"Which ecosystem has the lowest empirical critical load range for nutrient nitrogen in Table 5.1 of the manual?",
  opts:["Broadleaved deciduous forest, 10 to 15 kg N/ha/yr",
        "Dark taiga, 3 to 5 kg N/ha/yr",
