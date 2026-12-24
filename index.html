@@ -56,8 +56,19 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10p
 .good-text{color:var(--acc)}.bad-text{color:var(--warn)}.warn-text{color:var(--amber)}
 footer{color:var(--mut);font-size:.9rem}
 sub,sup{font-size:.72em}
-</style></head>
-<body>
+</style><style id="wcag-a11y">/* WCAG 2.2 AA shared fixes 2026-12-24: visible focus, skip link, 24px targets, reduced motion */
+:focus-visible{outline:3px solid #d97706!important;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;background:#111827;color:#fff;padding:.6rem 1rem;z-index:999;border-radius:0 0 8px 0}
+.skip-link:focus{left:0;color:#fff}
+button{min-height:24px;min-width:24px}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;flex:none}
+input[type=range]{min-height:24px}
+.backlink{display:inline-block;padding:.35rem 0}
+a[href$="quiz.html"]{display:inline-block;padding:.3rem 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><a class="skip-link" href="#main">Skip to main content</a>
 <header>
 <h1>Critical Loads and Levels</h1>
 <p class="sub">How much air pollution can an ecosystem take before significant harmful effects occur, according to present knowledge? This page explains the concept and gives each model its own calculator: SMB for the terrestrial critical load of acidity, an empirical nutrient nitrogen lookup, critical levels for direct effects, SSWC and FAB for surface-water acidity, and a simplified dynamic recovery illustration. It also walks through mapping, exceedance, and uncertainty. It follows the UNECE Convention on Long-range Transboundary Air Pollution (CLRTAP) Mapping Manual, Update 2024.</p>
@@ -67,7 +78,7 @@ sub,sup{font-size:.72em}
 <a href="#definition">Load vs. level</a><a href="#model-map">Model map</a><a href="#calculator">SMB acidity calculator</a><a href="#empirical">Empirical CLnut calculator</a><a href="#mapping">Mapping</a><a href="#levels">Critical levels calculator</a><a href="#surface">SSWC and FAB calculators</a><a href="#dynamic">Dynamic recovery calculator</a><a href="#exceedance">Exceedance and AAE</a><a href="#uncertainty">Uncertainty</a><a href="#sources">Sources</a>
 </nav>
 </header>
-<main>
+<main id="main" tabindex="-1">
 
 <section id="definition">
 <h2>1. Critical load vs. critical level</h2>
@@ -84,7 +95,7 @@ sub,sup{font-size:.72em}
 <section id="model-map">
 <h2>Model map: each model has its own calculation</h2>
 <p>These are separate models, not one combined model. Each row names the calculation or lookup used by that model, its criterion, and its output. The SMB calculator is specifically the <b>terrestrial critical load of acidity</b> calculation. Its CLnut(N) line is a separate modelled nutrient nitrogen criterion, and it is not the empirical CLnut(N) lookup in Section 3.</p>
-<div class="tblwrap"><table>
+<div class="tblwrap" tabindex="0" role="region" aria-label="Table: model summary, scrollable"><table>
 <tr><th>Model</th><th>Calculation or lookup</th><th>Criterion</th><th>Output</th><th>Calculator</th></tr>
 <tr><td><b>SMB: terrestrial acidity</b></td><td>Steady-state soil mass-balance equations for CLmax(S), CLmin(N) and CLmax(N), giving the acidity critical load function. A separate nutrient criterion equation gives modelled CLnut(N).</td><td>Critical ANC leaching or related soil-solution chemistry for acidity; acceptable N leaching for modelled CLnut(N)</td><td>Terrestrial acidity function and acidity exceedance; separately, modelled nutrient N exceedance</td><td><b>Section 2</b></td></tr>
 <tr><td><b>Empirical nutrient nitrogen</b></td><td>Lookup of the Table 5.1 habitat range, then comparison with N deposition. No SMB equation is used.</td><td>Observed start of harmful ecological change</td><td>Empirical CLnut(N) range, reliability, and amount below, within or above the range</td><td><b>Section 3</b></td></tr>
@@ -123,7 +134,7 @@ sub,sup{font-size:.72em}
 
 <h3>The SMB acidity critical load function</h3>
 <p>Because sulphur and nitrogen both acidify, the SMB acidity result is a <b>critical load function</b>, not one number: every (N, S) deposition pair on or below the green line meets the acidity criterion. Nitrogen below CLmin(N) is fully retained by immobilization and uptake, so the soil tolerates the full CLmax(S). Beyond CLmin(N), acidifying nitrogen must be offset by less sulphur. The dashed vertical line is the separate modelled CLnut(N) nutrient criterion. A deposition point can pass acidity and fail nutrient nitrogen, or the reverse. The dot is your deposition scenario.</p>
-<canvas id="chart" width="920" height="560" aria-label="Chart of the critical load function with nitrogen deposition on the horizontal axis and sulphur deposition on the vertical axis"></canvas>
+<canvas id="chart" width="920" height="560" role="img" aria-label="Chart of the critical load function with nitrogen deposition on the horizontal axis and sulphur deposition on the vertical axis">Critical load function chart. Calculator results are given as text.</canvas>
 <p class="legend"><span class="sw" style="background:rgba(95,208,138,.35)"></span>SMB acidity protected region<span class="sw" style="background:#5fd08a"></span>SMB acidity function<span class="sw" style="background:#e3b341"></span>Modelled CLnut(N), separate nutrient criterion<span class="sw" style="background:#58a6ff"></span>Deposition point. Tap the chart to move the deposition point.</p>
 <p id="verdict" aria-live="polite"></p>
 <p><b>Units.</b> Equivalents count charge, which is what acidification cares about. For nitrogen, 1,000 eq of N equals 14 kg N, because one mole of N atoms weighs 14 g and carries one equivalent in this accounting. So a modelled CLnut(N) of 586 eq/ha/yr is 8.2 kg N/ha/yr. Sulphur converts at 16 kg S per 1,000 eq.</p>
@@ -150,7 +161,7 @@ sub,sup{font-size:.72em}
 <p class="note"><b>Lookup disclaimer:</b> this is a habitat range, not a site measurement. Ecosystem classification, local deposition, management and field evidence determine where a real site sits in the range.</p>
 </div>
 <p>In practice the empirical lookup and modelled calculations are compared, not merged: the SMB acidity function is assessed beside the lower of the modelled CLnut(N) and the empirical CLnut(N) for the habitat, with each result retaining its own criterion. Examples from the 2022 revision reproduced as Table 5.1 of the manual:</p>
-<div class="tblwrap"><table>
+<div class="tblwrap" tabindex="0" role="region" aria-label="Table: calculator inputs and results, scrollable"><table>
 <tr><th>Ecosystem</th><th>Empirical critical load (kg N/ha/yr)</th><th>Effect when exceeded</th></tr>
 <tr><td>Alpine and sub-Arctic clear-water lakes</td><td>2 to 4</td><td>Increased algal productivity; shift of phytoplankton nutrient limitation from N to P</td></tr>
 <tr><td>Dark taiga (boreal coniferous forest)</td><td>3 to 5</td><td>Changes in ground vegetation and mycorrhiza; increased nitrogen leaching risk</td></tr>
@@ -196,7 +207,7 @@ sub,sup{font-size:.72em}
 <p class="note"><b>Simplification disclaimer:</b> constant concentration and constant stomatal flux are teaching assumptions. A real assessment uses hourly ozone and, for POD, species or vegetation parameters and environmental controls on stomatal conductance.</p>
 </div>
 <h3>Gas critical-level lookup table</h3>
-<div class="tblwrap"><table>
+<div class="tblwrap" tabindex="0" role="region" aria-label="Table: sources, scrollable"><table>
 <tr><th>Pollutant</th><th>Receptor</th><th>Critical level</th><th>Averaging time</th></tr>
 <tr><td>SO<sub>2</sub></td><td>Lichens and bryophytes</td><td>10 µg/m<sup>3</sup></td><td>Annual mean</td></tr>
 <tr><td>SO<sub>2</sub></td><td>Forests and semi-natural vegetation</td><td>20 µg/m<sup>3</sup></td><td>Annual and winter mean</td></tr>

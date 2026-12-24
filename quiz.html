@@ -21,15 +21,26 @@ h1{font-size:clamp(1.6rem,4vw,2.3rem);margin:.2em 0}
 .why.show{display:block}
 #score{font-size:1.15rem;font-weight:700}
 a{color:var(--acc2)}footer{color:var(--mut);font-size:.9rem}
-</style></head>
-<body>
+</style><style id="wcag-a11y">/* WCAG 2.2 AA shared fixes 2026-12-24: visible focus, skip link, 24px targets, reduced motion */
+:focus-visible{outline:3px solid #d97706!important;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;background:#111827;color:#fff;padding:.6rem 1rem;z-index:999;border-radius:0 0 8px 0}
+.skip-link:focus{left:0;color:#fff}
+button{min-height:24px;min-width:24px}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;flex:none}
+input[type=range]{min-height:24px}
+.backlink{display:inline-block;padding:.35rem 0}
+a[href$="quiz.html"]{display:inline-block;padding:.3rem 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><a class="skip-link" href="#quiz">Skip to main content</a>
 <header>
 <h1>Critical Loads Quiz</h1>
 <p class="sub">Ten questions drawn from the <a href="index.html">Critical Loads and Levels</a> page and its source, the UNECE CLRTAP Mapping Manual, Update 2024. Tap an answer to see the explanation.</p>
 <a class="btn" href="index.html">Back to the app</a>
 <p id="score" aria-live="polite">Score: 0 of 10 answered</p>
 </header>
-<main id="quiz"></main>
+<main id="quiz" tabindex="-1"></main>
 <footer>Disclaimer: illustrative teaching material. It does not replace empirical calibration or a region- or site-specific field study. Sources are given with each explanation. Full reference: UNECE Convention on Long-range Transboundary Air Pollution. (2024). <i>Manual on methodologies and criteria for modelling and mapping critical loads and levels and air pollution effects, risks, and trends</i> (Update 2024; Texte 123/2024). German Environment Agency.</footer>
 <script>
 "use strict";
