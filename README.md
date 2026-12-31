@@ -18,6 +18,7 @@ An interactive, single-page guide to critical loads and critical levels for air 
 - Dynamic models and target loads, as their own section, plus a simplified first-order recovery calculator explicitly labelled as not VSD or MAGIC
 - Exceedance maps and the average accumulated exceedance (AAE)
 - Uncertainty
+- A vector flux field at `field.html`: gross industry emission flux, controls, plume transport, wet and dry deposition, retention and neutralization, and net exceedance of a critical load, framed for regulators, environmental risk assessment and industry permits
 - A 10-question quiz companion at `quiz.html`, with explanations and sources
 
 Each model has its own calculator, equations or lookup, criterion and disclaimer. Calculator defaults are illustrative worked examples, not measurements from any real site. Disclaimer: this is an illustrative teaching model. It does not replace empirical calibration, a region- or site-specific field study, measured soil, deposition and receptor data, or expert review for permitting. Each calculator implements only the model named in its section: SMB terrestrial acidity with a separate modelled nutrient-N criterion, empirical CLnut(N) lookup, critical levels, SSWC, FAB, and a simplified dynamic recovery illustration that is not VSD or MAGIC. The models are separate approaches and are not combined into one model.
@@ -31,4 +32,5 @@ Bobbink, R., Loran, C., & Tomassen, H. (Eds.). (2022). *Review and revision of e
 ## Files
 
 - `index.html`: the app, self-contained, no dependencies
+- `field.html`: the vector flux field, self-contained
 - `quiz.html`: the quiz companion, self-contained
