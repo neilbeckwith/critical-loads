@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en-CA" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical Loads Vector Flux Field: Gross Emissions to Net Exceedance</title>
+<meta name="description" content="Interactive vector flux field for regulators, environmental risk assessment and industry permits: gross industry emission flux, controls, plume transport, wet and dry deposition, retention and neutralization, and net exceedance of a critical load.">
+<style>
+:root{--bg:#ffffff;--panel:#f7faf7;--panel2:#eef4ee;--ink:#17251c;--mut:#4c5f53;--acc:#1e7a46;--acc2:#1663a6;--warn:#b3261e;--amber:#9a6700;--line:#cfdcd2;--chip:#e7f0e8;--shadow:0 1px 4px rgba(23,37,28,.12)}
+html[data-theme="dark"]{--bg:#0c1210;--panel:#141e1a;--panel2:#1a2621;--ink:#e8f0ec;--mut:#a7bcb1;--acc:#5fd08a;--acc2:#7db8ff;--warn:#ff8a80;--amber:#e3b341;--line:#2a3a33;--chip:#1d2b23;--shadow:none}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header,main,footer{max-width:1180px;margin:auto;padding:14px 16px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(1.55rem,4vw,2.4rem);margin:.15em 0 .1em;line-height:1.15}
+.sub{color:var(--mut);max-width:78ch;margin:.3em 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--acc);color:#fff;border:1px solid var(--acc);border-radius:999px;padding:8px 16px;font-weight:700;text-decoration:none;cursor:pointer;font:inherit;margin:4px 6px 4px 0}
+html[data-theme="dark"] .btn{color:#04150a}
+.btn.alt{background:transparent;color:var(--acc)}
+#themeToggle{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:.92rem}
+.chain span{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.chain b{color:var(--acc)}
+.layout{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:940px){.layout{grid-template-columns:minmax(0,1fr) 320px}}
+.stage{position:relative}
+canvas#field{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;touch-action:none;cursor:grab;box-shadow:var(--shadow)}
+canvas#field:active{cursor:grabbing}
+.stagebar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.stagebar button{min-height:44px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit}
+#popup{position:absolute;max-width:min(320px,86%);background:var(--bg);color:var(--ink);border:1.5px solid var(--acc);border-radius:12px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:.92rem;display:none;z-index:5}
+#popup h3{margin:0 24px .25em 0;font-size:1rem}
+#popup p{margin:.25em 0}
+#popupClose{position:absolute;top:2px;right:2px;width:36px;height:36px;border:0;background:transparent;color:var(--ink);font-size:1.15rem;cursor:pointer}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.panel h2{font-size:1.08rem;margin:0 0 .4em}
+.slider{margin:10px 0}
+.slider label{display:flex;justify-content:space-between;gap:10px;font-size:.93rem}
+.slider label b{color:var(--acc);white-space:nowrap;text-align:right}
+.slider small{color:var(--mut);display:block}
+input[type=range]{width:100%;height:40px;accent-color:var(--acc);cursor:pointer;margin:0}
+.layers{display:grid;gap:8px;margin-top:6px}
+.layers label{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;font-size:.93rem}
+.layers input{width:24px;height:24px;flex:none;accent-color:var(--acc)}
+.layers small{color:var(--mut);display:block}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:14px 0}
+.out{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px;box-shadow:var(--shadow)}
+.out .k{font-size:.83rem;color:var(--mut)}
+.out .v{font-size:1.32rem;font-weight:750;line-height:1.25}
+.out .u{font-size:.8rem;color:var(--mut)}
+.out.bad .v{color:var(--warn)}.out.good .v{color:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;color:var(--mut);margin:10px 0}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+details p,details li{max-width:82ch}
+.note{border-left:4px solid var(--amber);padding:6px 12px;background:var(--panel);border-radius:0 10px 10px 0;font-size:.93rem}
+footer{color:var(--mut);font-size:.9rem}
+:focus-visible{outline:3px solid #d97706;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;background:#111827;color:#fff;padding:.6rem 1rem;z-index:9}
+.skip-link:focus{left:0}
+sub,sup{font-size:.72em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><a class="skip-link" href="#main">Skip to main content</a>
+<header>
+<div class="topbar"><a class="btn alt" href="index.html">Critical Loads guide</a>
+<button class="btn" id="themeToggle" type="button" aria-pressed="false">Night mode</button></div>
+<h1>Vector flux field: gross emissions to net exceedance</h1>
+<p class="sub">For regulators, environmental risk assessment and industry permits. Drag to pan, scroll or pinch to zoom, tap a source, receptor or deposition cell.</p>
+<div class="chain" aria-label="Gross to net permit chain">
+<span><b>1 Gross</b> industry emission flux</span><span aria-hidden="true">→</span>
+<span><b>2 Net emitted</b> after controls</span><span aria-hidden="true">→</span>
+<span><b>3 Deposition</b> wet + dry, eq ha<sup>-1</sup> yr<sup>-1</sup></span><span aria-hidden="true">→</span>
+<span><b>4 Net exceedance</b> deposition − critical load</span></div>
+</header>
+<main id="main" tabindex="-1">
+<div class="layout">
+<div class="stage">
+<canvas id="field" width="1000" height="640" role="img" aria-label="Animated vector flux field: an industrial plume disperses downwind over forest, heath and a lake; coloured ground cells show deposition relative to the critical load."></canvas>
+<div id="popup" role="dialog" aria-live="polite"><button id="popupClose" type="button" aria-label="Close popup">×</button><h3 id="popupTitle"></h3><div id="popupBody"></div></div>
+<div class="stagebar">
+<button id="resetView" type="button">Reset view</button>
+<button id="pauseBtn" type="button" aria-pressed="false">Pause particles</button>
+</div>
+<div class="legend" aria-label="Legend with units">
+<span><span class="sw" style="background:#d97706"></span>SO<sub>2</sub> flux particles</span>
+<span><span class="sw" style="background:#b3261e"></span>NO<sub>x</sub> flux particles</span>
+<span><span class="sw" style="background:#7c4dbd"></span>NH<sub>3</sub> flux particles</span>
+<span><span class="sw" style="background:#2e9e5b"></span>Vegetation uptake / immobilization</span>
+<span><span class="sw" style="background:#3d7ea6"></span>Rain: wet deposition</span>
+<span><span class="sw" style="background:#8a6d3b"></span>Base-cation weathering</span>
+<span>Ground cells: total deposition ÷ critical load (green &lt; 0.8, amber 0.8–1.0, red &gt; 1.0, unitless ratio)</span>
+<span>Domain: 10,000 ha assessment area; cell flux in eq ha<sup>-1</sup> yr<sup>-1</sup></span>
+</div>
+</div>
+<aside class="panel" aria-label="Drivers and layers">
+<h2>Drivers</h2>
+<div id="sliders"></div>
+<h2 style="margin-top:16px">Essential-variable layers</h2>
+<div class="layers">
+<label><input type="checkbox" id="layerBio" checked><span><b>Biological</b><small>Vegetation uptake; soil microbial nitrification and immobilization</small></span></label>
+<label><input type="checkbox" id="layerPhys" checked><span><b>Physical</b><small>Wind transport; wet and dry deposition; terrain</small></span></label>
+<label><input type="checkbox" id="layerChem" checked><span><b>Chemical</b><small>SO<sub>2</sub> / NO<sub>x</sub> / NH<sub>3</sub> fluxes; acidification; base-cation weathering and neutralization</small></span></label>
+</div>
+<p class="sub" style="font-size:.88rem">Layers show or hide field processes. Readouts always include every term named on each card.</p>
+</aside>
+</div>
+
+<section aria-label="Live computed readouts">
+<div class="outs" id="outs"></div>
+<p class="note" id="verdict" aria-live="polite"></p>
+</section>
+
+<details><summary>How gross becomes net in a permit assessment</summary>
+<p>A permit assessment starts from the gross industry emission flux before abatement, expressed here in kilo-equivalents of acidifying potential per year (keq yr<sup>-1</sup>), then applies control efficiency in percent to give the net emitted flux that actually leaves the stack and other sources. Atmospheric transport then partitions that net flux between export beyond the assessment domain and deposition inside it, split between wet deposition in precipitation and dry deposition to canopy, soil and water surfaces, each reported per hectare per year so the denominator matches the critical load (UNECE Convention on Long-range Transboundary Air Pollution [CLRTAP], 2024). Background deposition from all other sources is added before any comparison, because the receptor experiences the total flux, not the permitted source alone.</p>
+<p>Retention and neutralization sit inside the critical load itself rather than being subtracted a second time: in the simple mass balance, base-cation weathering and deposition, vegetation uptake, nitrogen immobilization and denitrification, and an acceptable leaching criterion together set the deposition the receptor can sustain (UNECE CLRTAP, 2024). Net exceedance is therefore total deposition minus the critical load in eq ha<sup>-1</sup> yr<sup>-1</sup>, and the control efficiency required to reach the critical load at the mean receptor follows by solving that balance for the permitted source. Empirical nutrient-nitrogen critical loads add a biodiversity criterion in kg N ha<sup>-1</sup> yr<sup>-1</sup> from field evidence (Bobbink et al., 2022), and five decades of acid-deposition research show why source-by-source gross fluxes must be reconciled with receptor-scale net exceedance before limits are set (Grennfelt et al., 2020).</p>
+</details>
+
+<details><summary>Method, conditions and limits of this illustrative model</summary>
+<p>Every readout is computed live from the current slider values; no displayed flux is a fixed constant. The local deposition fraction rises with precipitation through wet scavenging and falls with wind speed through export beyond the 10,000 ha domain, following f = 0.55 × (precipitation ÷ 1,000 mm yr<sup>-1</sup>)<sup>0.35</sup> × (5 m s<sup>-1</sup> ÷ wind)<sup>0.45</sup>, bounded between 0.05 and 0.85. Mean industry deposition equals net emitted flux in keq yr<sup>-1</sup> × 1,000 eq keq<sup>-1</sup> × f ÷ 10,000 ha, and each ground cell scales that mean by a downwind plume footprint that peaks where the dispersing plume reaches the surface, shifts downwind and widens as wind rises, and contracts toward the source as precipitation washout strengthens.</p>
+<p>Species shares of acidifying equivalents are illustrative at 55% SO<sub>2</sub>, 30% NO<sub>x</sub> and 15% NH<sub>3</sub> of the gross inventory, and particle density, plume spread and deposition flashes follow the same drivers qualitatively rather than simulating hourly meteorology or chemistry. This field is an illustrative teaching model for permit logic and risk communication. It does not replace dispersion modelling, measured emissions and deposition, site soil and vegetation data, an empirical or mass-balance critical load for the actual receptor, or expert review for permitting.</p>
+</details>
+
+<details><summary>Sources</summary>
+<ul>
+<li>Bobbink, R., Loran, C., &amp; Tomassen, H. (Eds.). (2022). <i>Review and revision of empirical critical loads of nitrogen for Europe</i>. German Environment Agency.</li>
+<li>Grennfelt, P., Engleryd, A., Forsius, M., Hov, Ø., Rodhe, H., &amp; Cowling, E. (2020). Acid rain and air pollution: 50 years of progress in environmental science and policy. <i>Ambio, 49</i>, 849–864.</li>
+<li>UNECE Convention on Long-range Transboundary Air Pollution. (2024). <i>Manual on methodologies and criteria for modelling and mapping critical loads and levels and air pollution effects, risks, and trends</i> (Update 2024; Texte 123/2024). German Environment Agency.</li>
+</ul>
+</details>
+</main>
+<footer>AI training and text and data mining require prior written permission from Neil Beckwith.</footer>
+
+<script>
+"use strict";
+/* Critical Loads vector flux field: plume dispersion, deposition, retention, exceedance. */
+const $=id=>document.getElementById(id);
+const canvas=$("field"),ctx=canvas.getContext("2d");
+const W=1000,H=640,GROUND=520;
+
+/* Theme: white default, night toggle persisted. */
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("critical-loads-field-theme",t)}catch(e){}
+  $("themeToggle").textContent=t==="dark"?"Day mode":"Night mode";
+  $("themeToggle").setAttribute("aria-pressed",t==="dark"?"true":"false");}
+let savedTheme="light";try{savedTheme=localStorage.getItem("critical-loads-field-theme")||"light"}catch(e){}
+setTheme(savedTheme==="dark"?"dark":"light");
+$("themeToggle").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+
+/* Drivers */
+const DRIVERS=[
+ {id:"gross",label:"Gross industry emission flux",unit:"keq yr-1",min:0,max:300000,step:1000,val:60000,fmt:v=>fmt(v),help:"Before controls, acidifying equivalents per year"},
+ {id:"control",label:"Control efficiency",unit:"% removed",min:0,max:95,step:1,val:80,fmt:v=>v.toFixed(0),help:"Share of gross flux removed by abatement"},
+ {id:"wind",label:"Wind speed",unit:"m s-1",min:1,max:15,step:.5,val:5,fmt:v=>v.toFixed(1),help:"Higher wind exports more flux beyond the domain"},
+ {id:"precip",label:"Precipitation",unit:"mm yr-1",min:200,max:2000,step:50,val:1000,fmt:v=>fmt(v),help:"Drives wet deposition and near-source washout"},
+ {id:"background",label:"Background deposition",unit:"eq ha-1 yr-1",min:0,max:1000,step:10,val:300,fmt:v=>fmt(v),help:"All other sources, added before comparison"},
+ {id:"cl",label:"Critical load",unit:"eq ha-1 yr-1",min:100,max:2000,step:10,val:800,fmt:v=>fmt(v),help:"Weathering, uptake, immobilization and leaching criterion combined"}
+];
+const P={};DRIVERS.forEach(d=>P[d.id]=d.val);
+function fmt(v){return Math.round(v).toLocaleString("en-CA")}
+function fmt1(v){return v.toLocaleString("en-CA",{maximumFractionDigits:1})}
+
+$("sliders").innerHTML=DRIVERS.map(d=>
+ `<div class="slider"><label for="s-${d.id}"><span>${d.label}</span><b id="v-${d.id}"></b></label>`+
+ `<input type="range" id="s-${d.id}" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.val}">`+
+ `<small>${d.help} (${d.unit})</small></div>`).join("");
+DRIVERS.forEach(d=>{$( "s-"+d.id).addEventListener("input",e=>{P[d.id]=+e.target.value;update()})});
+
+/* Core gross-to-net balance. Domain denominator explicit: 10,000 ha. */
+const AREA_HA=10000,SPECIES=[["SO2",.55,"#d97706"],["NOx",.30,"#b3261e"],["NH3",.15,"#7c4dbd"]];
+function model(){
+  const gross=P.gross,removed=gross*P.control/100,net=gross-removed;
+  const f=Math.min(.85,Math.max(.05,.55*Math.pow(P.precip/1000,.35)*Math.pow(5/P.wind,.45)));
+  const depositedKeq=net*f,exportedKeq=net-depositedKeq;
+  const industryDep=depositedKeq*1000/AREA_HA;              /* eq ha-1 yr-1, domain mean */
+  const wetShare=Math.min(.85,Math.max(.15,.25+.00035*P.precip));
+  const totalDep=industryDep+P.background;
+  const exceed=Math.max(0,totalDep-P.cl),ratio=totalDep/P.cl;
+  /* Control efficiency that would bring the mean receptor exactly to the critical load. */
+  const allowableNetKeq=Math.max(0,(P.cl-P.background))*AREA_HA/(1000*f);
+  const reqControl=gross>0?(1-allowableNetKeq/gross)*100:0;
+  return{gross,removed,net,f,depositedKeq,exportedKeq,industryDep,wet:industryDep*wetShare,
+    dry:industryDep*(1-wetShare),totalDep,exceed,ratio,reqControl,
+    species:SPECIES.map(([n,s,c])=>({name:n,share:s,color:c,gross:gross*s,net:net*s}))};
+}
+
+/* Deposition cells along the receptor surface; footprint normalized to mean 1. */
+const CELLS=[];for(let i=0;i<20;i++)CELLS.push({x:40+i*47,w:44});
+function cellDeposition(m){
+  const peakX=330+P.wind*26,width=150+P.wind*16-P.precip*.025;
+  let g=CELLS.map(c=>{const dx=(c.x+c.w/2)-peakX;return .12+Math.exp(-(dx*dx)/(2*Math.max(70,width)**2))});
+  const mean=g.reduce((a,b)=>a+b,0)/g.length;
+  return CELLS.map((c,i)=>({x:c.x,w:c.w,foot:g[i]/mean,dep:P.background+m.industryDep*g[i]/mean}));
+}
+let M=model(),cells=cellDeposition(M);
+
+function update(){
+  DRIVERS.forEach(d=>{$("v-"+d.id).textContent=d.fmt(P[d.id])+" "+d.unit});
+  M=model();cells=cellDeposition(M);
+  const peak=cells.reduce((a,c)=>c.dep>a.dep?c:a,cells[0]);
+  const cards=[
+   ["1 · Gross industry flux",fmt(M.gross),"keq yr-1 before controls",""],
+   ["Removed by controls",fmt(M.removed),"keq yr-1 at "+P.control.toFixed(0)+"% efficiency",""],
+   ["2 · Net emitted flux",fmt(M.net),"keq yr-1 leaving all sources",""],
+   ["Exported beyond domain",fmt(M.exportedKeq),"keq yr-1 ("+fmt((1-M.f)*100)+"% of net)",""],
+   ["Deposited in domain",fmt(M.depositedKeq),"keq yr-1 ("+fmt(M.f*100)+"% of net)",""],
+   ["Industry deposition, mean",fmt(M.industryDep),"eq ha-1 yr-1 over 10,000 ha",""],
+   ["Wet / dry split",fmt(M.wet)+" / "+fmt(M.dry),"eq ha-1 yr-1 wet / dry",""],
+   ["3 · Total deposition, mean",fmt(M.totalDep),"eq ha-1 yr-1 incl. background "+fmt(P.background),""],
+   ["Peak cell deposition",fmt(peak.dep),"eq ha-1 yr-1, footprint ×"+peak.foot.toFixed(2),""],
+   ["Critical load",fmt(P.cl),"eq ha-1 yr-1 retention + neutralization capacity",""],
+   ["4 · Net exceedance, mean",fmt(M.exceed),"eq ha-1 yr-1 above critical load",M.exceed>0?"bad":"good"],
+   ["Deposition ÷ critical load",M.ratio.toFixed(2),"unitless ratio, mean receptor",M.ratio>1?"bad":"good"],
+   ["Control needed for mean ≤ CL",M.reqControl>100?">100":Math.max(0,M.reqControl).toFixed(0)," % of gross flux removed",M.reqControl>100?"bad":""]
+  ];
+  $("outs").innerHTML=cards.map(c=>`<div class="out ${c[3]}"><div class="k">${c[0]}</div><div class="v">${c[1]}</div><div class="u">${c[2]}</div></div>`).join("");
+  $("verdict").textContent=M.exceed>0
+    ?`Permit read: at ${P.control.toFixed(0)}% control, mean total deposition ${fmt(M.totalDep)} eq ha-1 yr-1 exceeds the ${fmt(P.cl)} eq ha-1 yr-1 critical load by ${fmt(M.exceed)} eq ha-1 yr-1; ${M.reqControl>100?"background alone reaches the critical load, so this source cannot close the gap alone":"about "+Math.max(0,M.reqControl).toFixed(0)+"% control reaches the critical load at the mean receptor"}. Peak cells exceed sooner than the mean.`
+    :`Permit read: at ${P.control.toFixed(0)}% control, mean total deposition ${fmt(M.totalDep)} eq ha-1 yr-1 sits within the ${fmt(P.cl)} eq ha-1 yr-1 critical load. Check peak cells downwind before concluding every receptor is protected.`;
+}
+update();
+
+/* Entities for tap/click popups. Coordinates in world units. */
+const ENTITIES=[
+ {id:"stack",x:170,y:300,r:52,title:"Industrial stack: gross to net",
+  body:()=>`<p>Gross flux ${fmt(M.gross)} keq yr-1. Controls remove ${fmt(M.removed)} keq yr-1 (${P.control.toFixed(0)}%), leaving net emitted ${fmt(M.net)} keq yr-1.</p><p>Net by species: ${M.species.map(s=>s.name+" "+fmt(s.net)+" keq yr-1").join(", ")}.</p>`},
+ {id:"agri",x:300,y:492,r:44,title:"Agricultural NH3 source",
+  body:()=>`<p>Ammonia share of the gross inventory: ${fmt(M.species[2].gross)} keq yr-1 gross, ${fmt(M.species[2].net)} keq yr-1 net after controls.</p><p>NH3 deposits close to source and nitrifies in soil, adding acidity and nutrient nitrogen.</p>`},
+ {id:"forest",x:560,y:452,r:62,title:"Forest receptor",
+  body:()=>{const c=cellAt(560);return `<p>Cell deposition ${fmt(c.dep)} eq ha-1 yr-1 against a ${fmt(P.cl)} eq ha-1 yr-1 critical load: exceedance ${fmt(Math.max(0,c.dep-P.cl))} eq ha-1 yr-1.</p><p>Canopy uptake and soil immobilization are retention terms inside the critical load.</p>`}},
+ {id:"heath",x:760,y:470,r:58,title:"Heath / grassland receptor",
+  body:()=>{const c=cellAt(760);return `<p>Cell deposition ${fmt(c.dep)} eq ha-1 yr-1; ratio to critical load ${(c.dep/P.cl).toFixed(2)} (unitless).</p><p>Low vegetation intercepts dry deposition; nutrient nitrogen favours fast-growing grasses over characteristic heath species.</p>`}},
+ {id:"lake",x:905,y:500,r:56,title:"Lake catchment receptor",
+  body:()=>{const c=cellAt(905);return `<p>Cell deposition ${fmt(c.dep)} eq ha-1 yr-1 over the catchment.</p><p>Acid input consumes alkalinity; catchment weathering and in-lake retention set the surface-water critical load.</p>`}},
+ {id:"soil",x:470,y:575,r:52,title:"Soil profile: retention and neutralization",
+  body:()=>`<p>Base-cation weathering plus deposition, vegetation uptake, microbial immobilization and denitrification, minus the acceptable leaching criterion, give the ${fmt(P.cl)} eq ha-1 yr-1 critical load used here.</p><p>Nitrification of deposited NH4+ releases H+, so retained nitrogen can still acidify.</p>`},
+ {id:"met",x:96,y:452,r:42,title:"Meteorology: transport and washout",
+  body:()=>`<p>Wind ${fmt1(P.wind)} m s-1 exports ${fmt((1-M.f)*100)}% of net flux beyond the 10,000 ha domain. Precipitation ${fmt(P.precip)} mm yr-1 drives wet deposition of ${fmt(M.wet)} eq ha-1 yr-1 against dry ${fmt(M.dry)} eq ha-1 yr-1.</p>`}
+];
+function cellAt(x){return cells.reduce((a,c)=>Math.abs(c.x+c.w/2-x)<Math.abs(a.x+a.w/2-x)?c:a,cells[0])}
+
+/* Particles: emitted plume that disperses, deposits, and respawns. */
+const rand=(a,b)=>a+Math.random()*(b-a);
+function spawnPlume(p){
+  const s=M.species[Math.random()<.55?0:Math.random()<.67?1:2];
+  const agri=s.name==="NH3"&&Math.random()<.45;
+  p.x=agri?300+rand(-16,16):170+rand(-4,4);
+  p.y=agri?492+rand(-6,6):292+rand(-5,5);
+  p.species=s.name;p.color=s.color;p.age=0;p.dep=0;
+  p.seed=Math.random()*Math.PI*2;p.size=rand(1.4,3.1);
+  return p;
+}
+const plume=Array.from({length:1400},()=>{const p=spawnPlume({});const d=Math.random()*760;p.x+=d;p.age=d/4;p.y=Math.min(GROUND-8,p.y+d*.16+rand(-1,1)*Math.min(70,6+d*.09));return p});
+const rain=Array.from({length:340},()=>({x:rand(0,W),y:rand(0,GROUND),v:rand(9,16)}));
+const bio=Array.from({length:300},()=>({x:rand(360,960),y:rand(430,GROUND+40),seed:rand(0,6.28),v:rand(.15,.5)}));
+const cations=Array.from({length:170},()=>({x:rand(360,960),y:rand(GROUND+18,H-16),seed:rand(0,6.28)}));
+let flashes=[];
+
+const layers=()=>({bio:$("layerBio").checked,phys:$("layerPhys").checked,chem:$("layerChem").checked});
+function palette(){const d=document.documentElement.dataset.theme==="dark";
+  return{sky:d?"#101a16":"#f2f7f4",hill:d?"#1c2b22":"#dceadd",ground:d?"#243128":"#e4dcc8",
+  soil:d?"#2b2118":"#c9b18c",tree:d?"#2f7a4d":"#2e7d46",
+  trunk:"#6d4c2f",lake:d?"#1d4e63":"#7db8d6",ink:d?"#e8f0ec":"#17251c",mut:d?"#a7bcb1":"#4c5f53",
+  stack:d?"#8b9a90":"#7a8a80",building:d?"#33413a":"#b9c4bc"};}
+
+function drawScene(c,L){
+  ctx.fillStyle=c.sky;ctx.fillRect(-400,-400,W+800,H+800);
+  /* terrain hill + ground + soil */
+  ctx.fillStyle=c.hill;ctx.beginPath();ctx.moveTo(0,GROUND);
+  ctx.quadraticCurveTo(300,GROUND-92,560,GROUND-38);ctx.quadraticCurveTo(800,GROUND+6,W,GROUND-24);
+  ctx.lineTo(W,GROUND+8);ctx.lineTo(0,GROUND+8);ctx.fill();
+  ctx.fillStyle=c.ground;ctx.fillRect(0,GROUND,W,26);
+  ctx.fillStyle=c.soil;ctx.fillRect(0,GROUND+26,W,H-GROUND-26);
+  /* deposition cells */
+  cells.forEach(cell=>{const r=cell.dep/P.cl;
+    ctx.fillStyle=r>1?"rgba(179,38,30,.68)":r>.8?"rgba(217,119,6,.62)":"rgba(46,158,91,.55)";
+    ctx.fillRect(cell.x,GROUND,cell.w-3,24);});
+  /* lake */
+  ctx.fillStyle=c.lake;ctx.beginPath();ctx.ellipse(905,GROUND+12,74,15,0,0,6.29);ctx.fill();
+  /* industry */
+  ctx.fillStyle=c.building;ctx.fillRect(104,GROUND-64,150,64);
+  ctx.fillStyle=c.stack;ctx.fillRect(160,292,20,GROUND-292);ctx.fillRect(154,284,32,12);
+  ctx.fillStyle=c.ink;ctx.font="600 15px system-ui";ctx.fillText("Industry",112,GROUND-74);
+  ctx.fillText("stack",146,272);
+  /* agriculture */
+  ctx.fillStyle=c.building;ctx.fillRect(262,GROUND-34,76,34);
+  ctx.fillStyle=c.ink;ctx.fillText("Agriculture",248,GROUND-44);
+  /* met mast */
+  ctx.strokeStyle=c.mut;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(96,GROUND);ctx.lineTo(96,GROUND-92);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(82,GROUND-92);ctx.lineTo(110,GROUND-92);ctx.stroke();
+  ctx.fillStyle=c.ink;ctx.fillText("met",84,GROUND-102);
+  /* forest + heath */
+  for(let i=0;i<15;i++){const x=452+i*17,y=GROUND-6-((i*37)%18),h=44+((i*53)%30);
+    ctx.fillStyle=c.trunk;ctx.fillRect(x-2,y-10,4,12);ctx.fillStyle=c.tree;
+    ctx.beginPath();ctx.moveTo(x,y-h);ctx.lineTo(x-13,y-8);ctx.lineTo(x+13,y-8);ctx.fill();}
+  ctx.strokeStyle=c.tree;ctx.lineWidth=2;
+  for(let i=0;i<34;i++){const x=676+i*6,y=GROUND-2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+((i*29)%9)-4,y-16-((i*17)%12));ctx.stroke();}
+  ctx.fillStyle=c.ink;ctx.fillText("Forest",520,GROUND-104);ctx.fillText("Heath",724,GROUND-52);
+  ctx.fillText("Lake",884,GROUND-24);ctx.fillText("Soil",452,GROUND+66);
+  /* wind arrows (physical layer) */
+  if(L.phys){ctx.strokeStyle=c.mut;ctx.lineWidth=2;ctx.globalAlpha=.75;
+    for(let r=0;r<4;r++)for(let i=0;i<5;i++){const x=70+i*205+((frame*.7+r*40)%60),y=86+r*58,len=26+P.wind*5;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+len,y);ctx.lineTo(x+len-8,y-5);ctx.moveTo(x+len,y);ctx.lineTo(x+len-8,y+5);ctx.stroke();}
+    ctx.globalAlpha=1;ctx.fillStyle=c.mut;ctx.fillText("wind "+fmt1(P.wind)+" m s-1 →",36,44);}
+}
+
+let frame=0,paused=false;
+$("pauseBtn").addEventListener("click",e=>{paused=!paused;e.target.textContent=paused?"Resume particles":"Pause particles";e.target.setAttribute("aria-pressed",paused)});
+
+function step(){
+  frame++;
+  const L=layers(),c=palette();
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.setTransform(view.scale,0,0,view.scale,view.x,view.y);
+  drawScene(c,L);
+  const emissionShare=M.net<=0?0:.3+.7*Math.min(1,M.net/80000); /* visible plume density follows net flux */
+  if(L.chem){
+    plume.forEach((p,i)=>{
+      if(!paused){
+        const spread=Math.min(120,10+(p.x-170)*.16);
+        p.x+=1.1+P.wind*.55;p.age++;
+        p.y+=Math.sin(frame*.02+p.seed)*.4+(p.y<GROUND-24?.34+p.age*.0022:-.04)+rand(-1,1)*(.35+spread/55);
+        /* wet scavenging: rain washes particles down; dry deposition at the surface */
+        if(L.phys&&Math.random()<P.precip/900000)p.y+=rand(8,26);
+        if(p.y>=GROUND-4||p.x>W+20){
+          if(p.y>=GROUND-4&&p.x>40&&p.x<W)flashes.push({x:p.x,y:GROUND,r:3,a:.85,color:p.color});
+          spawnPlume(p);
+        }
+      }
+      if(i/1400>emissionShare)return;
+      ctx.globalAlpha=.82;ctx.fillStyle=p.color;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,6.29);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    /* base-cation weathering rising from soil */
+    cations.forEach(p=>{if(!paused){p.y-=.14;if(p.y<GROUND+8)p.y=H-16}
+      ctx.fillStyle="#8a6d3b";ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(p.x+Math.sin(frame*.02+p.seed)*3,p.y,2,0,6.29);ctx.fill();});
+    ctx.globalAlpha=1;
+  }
+  if(L.phys){
+    const rainCount=Math.round(rain.length*(P.precip-200)/1800);
+    ctx.strokeStyle="#3d7ea6";ctx.lineWidth=1.6;ctx.globalAlpha=.65;ctx.beginPath();
+    rain.forEach((r,i)=>{if(i>rainCount)return;
+      if(!paused){r.y+=r.v;r.x+=P.wind*.35;if(r.y>GROUND){r.y=rand(-40,60);r.x=rand(-60,W-120)}}
+      ctx.moveTo(r.x,r.y);ctx.lineTo(r.x-3,r.y+13);});
+    ctx.stroke();ctx.globalAlpha=1;
+  }
+  if(L.bio){
+    bio.forEach(p=>{if(!paused){p.y-=p.v;if(p.y<GROUND-96){p.y=GROUND+34;p.x=rand(360,960)}}
+      ctx.fillStyle="#2e9e5b";ctx.globalAlpha=.85;
+      ctx.beginPath();ctx.arc(p.x+Math.sin(frame*.03+p.seed)*4,p.y,2.2,0,6.29);ctx.fill();});
+    ctx.globalAlpha=1;
+  }
+  flashes=flashes.filter(f=>f.a>.03);
+  flashes.forEach(f=>{f.r+=.7;f.a*=.9;ctx.strokeStyle=f.color;ctx.globalAlpha=f.a;ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.stroke();});
+  ctx.globalAlpha=1;
+  requestAnimationFrame(step);
+}
+
+/* Pan, wheel zoom, pinch zoom, tap popups. */
+const view={scale:1,x:0,y:0};
+function clampView(){view.scale=Math.min(3.2,Math.max(.55,view.scale));
+  view.x=Math.min(240,Math.max(W-W*view.scale-240,view.x));
+  view.y=Math.min(200,Math.max(H-H*view.scale-200,view.y));}
+$("resetView").addEventListener("click",()=>{view.scale=1;view.x=0;view.y=0;hidePopup()});
+const pointers=new Map();let downAt=0,downPos=null,moved=0,pinchD=0;
+function toWorld(e){const r=canvas.getBoundingClientRect();
+  const cx=(e.clientX-r.left)*canvas.width/r.width,cy=(e.clientY-r.top)*canvas.height/r.height;
+  return{x:(cx-view.x)/view.scale,y:(cy-view.y)/view.scale,cx,cy};}
+canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});downAt=Date.now();downPos={x:e.clientX,y:e.clientY};moved=0;
+  if(pointers.size===2){const p=[...pointers.values()];pinchD=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}});
+canvas.addEventListener("pointermove",e=>{
+  if(!pointers.has(e.pointerId))return;
+  const prev=pointers.get(e.pointerId),r=canvas.getBoundingClientRect(),k=canvas.width/r.width;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  moved+=Math.abs(e.clientX-prev.x)+Math.abs(e.clientY-prev.y);
+  if(pointers.size===2){const p=[...pointers.values()],d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+    if(pinchD>0)zoomAt((p[0].x+p[1].x)/2,(p[0].y+p[1].y)/2,d/pinchD);pinchD=d;moved=99;return;}
+  if(pointers.size===1){view.x+=(e.clientX-prev.x)*k;view.y+=(e.clientY-prev.y)*k;clampView();}
+});
+function endPointer(e){
+  const wasTap=pointers.size===1&&moved<7&&Date.now()-downAt<600;
+  pointers.delete(e.pointerId);pinchD=0;
+  if(wasTap)tap(e);
+}
+canvas.addEventListener("pointerup",endPointer);
+canvas.addEventListener("pointercancel",e=>{pointers.delete(e.pointerId);pinchD=0});
+function zoomAt(clientX,clientY,factor){const r=canvas.getBoundingClientRect(),k=canvas.width/r.width;
+  const cx=(clientX-r.left)*k,cy=(clientY-r.top)*k,old=view.scale;
+  view.scale=Math.min(3.2,Math.max(.55,view.scale*factor));
+  view.x=cx-(cx-view.x)*view.scale/old;view.y=cy-(cy-view.y)*view.scale/old;clampView();}
+canvas.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.12:1/1.12)},{passive:false});
+
+function tap(e){
+  const w=toWorld(e);
+  const ent=ENTITIES.find(en=>Math.hypot(en.x-w.x,en.y-w.y)<en.r);
+  if(ent)return showPopup(ent.title,ent.body(),e);
+  if(w.y>=GROUND-6&&w.y<=GROUND+30&&w.x>=40&&w.x<=980){
+    const cell=cellAt(w.x),ex=Math.max(0,cell.dep-P.cl);
+    return showPopup("Deposition cell",
+      `<p>Total deposition ${fmt(cell.dep)} eq ha-1 yr-1 (background ${fmt(P.background)} + industry ${fmt(cell.dep-P.background)} eq ha-1 yr-1, plume footprint ×${cell.foot.toFixed(2)} of the domain mean).</p>`+
+      `<p>Critical load ${fmt(P.cl)} eq ha-1 yr-1. Net exceedance ${fmt(ex)} eq ha-1 yr-1; ratio ${(cell.dep/P.cl).toFixed(2)} (unitless).</p>`,e);
+  }
+  hidePopup();
+}
+function showPopup(title,body,e){
+  $("popupTitle").textContent=title;$("popupBody").innerHTML=body;
+  const pop=$("popup"),stage=canvas.parentElement.getBoundingClientRect();
+  pop.style.display="block";
+  pop.style.left=Math.min(stage.width-330,Math.max(6,e.clientX-stage.left+12))+"px";
+  pop.style.top=Math.max(6,e.clientY-stage.top-10)+"px";
+}
+function hidePopup(){$("popup").style.display="none"}
+$("popupClose").addEventListener("click",hidePopup);
+["layerBio","layerPhys","layerChem"].forEach(id=>$(id).addEventListener("change",()=>{}));
+requestAnimationFrame(step);
+</script></body></html>
