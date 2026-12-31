@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-CA" data-theme="light"><head><meta charset="utf-8">
+<html lang="en-CA" data-theme="light"><head><script>/* nb-theme pre-paint: white first visit */(function(){try{var t=localStorage.getItem("nb-theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}})();</script><meta name="color-scheme" content="light dark"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Critical Loads Vector Flux Field: Gross Emissions to Net Exceedance</title>
 <meta name="description" content="Interactive vector flux field for regulators, environmental risk assessment and industry permits: gross industry emission flux, controls, plume transport, wet and dry deposition, retention and neutralization, and net exceedance of a critical load.">
@@ -137,10 +137,10 @@ const canvas=$("field"),ctx=canvas.getContext("2d");
 const W=1000,H=640,GROUND=520;
 
 /* Theme: white default, night toggle persisted. */
-function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("critical-loads-field-theme",t)}catch(e){}
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("nb-theme",t)}catch(e){}
   $("themeToggle").textContent=t==="dark"?"Day mode":"Night mode";
   $("themeToggle").setAttribute("aria-pressed",t==="dark"?"true":"false");}
-let savedTheme="light";try{savedTheme=localStorage.getItem("critical-loads-field-theme")||"light"}catch(e){}
+let savedTheme="light";try{savedTheme=localStorage.getItem("nb-theme")||"light"}catch(e){}
 setTheme(savedTheme==="dark"?"dark":"light");
 $("themeToggle").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
 
